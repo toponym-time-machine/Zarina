@@ -18,6 +18,7 @@
       --rose: #f43f5e;
       --rose-glow: rgba(244, 63, 94, 0.3);
       --amber: #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.3);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -269,7 +270,8 @@
       background: rgba(11, 28, 28, 0.78);
     }
 
-    .clue-card.shake {
+    .clue-card.shake,
+    .modal.shake {
       animation: shake 0.42s ease;
       border-color: var(--rose);
       box-shadow: 0 0 18px var(--rose-glow);
@@ -512,7 +514,7 @@
       cursor: not-allowed;
     }
 
-    .btn-primary, .btn-secondary {
+    .btn-primary, .btn-secondary, .btn-amber {
       font-family: var(--font-mono);
       font-weight: 700;
       font-size: 0.88rem;
@@ -551,6 +553,16 @@
     .btn-secondary:disabled {
       opacity: 0.35;
       cursor: not-allowed;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber), #d97706);
+      color: #1f1202;
+    }
+
+    .btn-amber:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 18px var(--amber-glow);
     }
 
     .mission-complete {
@@ -638,6 +650,41 @@
 
     .close-modal:hover {
       color: #ffffff;
+    }
+
+    .teacher-lock-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .teacher-lock-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .teacher-pass-input {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #060a12;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .teacher-pass-input:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 12px var(--amber-glow);
+    }
+
+    .hidden {
+      display: none;
     }
 
     .key-block {
@@ -744,12 +791,34 @@
 
   <!-- Teacher's Answer Key Modal -->
   <div class="modal-backdrop" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal">
+    <div class="modal" id="teacher-modal-box">
       <div class="modal-header">
         <h3 id="modal-title">🔑 Teacher’s Answer Key</h3>
         <button type="button" class="close-modal" id="close-teacher-btn" aria-label="Close">×</button>
       </div>
-      <div class="key-block" id="answer-key-text">SECRET LETTERS:
+
+      <!-- Password Gate -->
+      <div id="teacher-lock-view">
+        <p class="teacher-lock-desc">
+          Restricted area. Enter the secret mission password to view the answer key:
+        </p>
+        <div class="teacher-lock-controls">
+          <input
+            type="password"
+            id="teacher-pass-input"
+            class="teacher-pass-input"
+            maxlength="12"
+            placeholder="PASSWORD"
+            autocomplete="off"
+          />
+          <button type="button" class="btn-amber" id="unlock-teacher-btn">UNLOCK</button>
+        </div>
+        <div class="feedback-box error" id="teacher-pass-error"></div>
+      </div>
+
+      <!-- Unlocked Key Content -->
+      <div id="teacher-key-view" class="hidden">
+        <div class="key-block" id="answer-key-text">SECRET LETTERS:
 1. B
 2. L
 3. A
@@ -764,8 +833,9 @@ Teacher’s Answer Key:
 3 — B (BLACK: A)
 4 — A (BLACK: C)
 5 — B (BLACK: K)</div>
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="copy-key-btn">COPY KEY</button>
+        <div class="modal-actions">
+          <button type="button" class="btn-primary" id="copy-key-btn">COPY KEY</button>
+        </div>
       </div>
     </div>
   </div>
@@ -836,8 +906,14 @@ Teacher’s Answer Key:
 
     // Modal elements
     const teacherModal = document.getElementById("teacher-modal");
+    const teacherModalBox = document.getElementById("teacher-modal-box");
     const openTeacherBtn = document.getElementById("open-teacher-btn");
     const closeTeacherBtn = document.getElementById("close-teacher-btn");
+    const teacherLockView = document.getElementById("teacher-lock-view");
+    const teacherKeyView = document.getElementById("teacher-key-view");
+    const teacherPassInput = document.getElementById("teacher-pass-input");
+    const unlockTeacherBtn = document.getElementById("unlock-teacher-btn");
+    const teacherPassError = document.getElementById("teacher-pass-error");
     const copyKeyBtn = document.getElementById("copy-key-btn");
     const answerKeyText = document.getElementById("answer-key-text");
 
@@ -911,7 +987,7 @@ Teacher’s Answer Key:
       } else {
         btn.classList.add("wrong");
         card.classList.remove("shake");
-        void card.offsetWidth; // trigger reflow for repeat shake
+        void card.offsetWidth;
         card.classList.add("shake");
 
         feedback.className = "feedback-box error show";
@@ -988,11 +1064,55 @@ Teacher’s Answer Key:
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Teacher Modal Logic
-    openTeacherBtn.addEventListener("click", () => teacherModal.classList.add("open"));
-    closeTeacherBtn.addEventListener("click", () => teacherModal.classList.remove("open"));
+    // Teacher Modal Logic (Password Protected)
+    function resetTeacherModal() {
+      teacherPassInput.value = "";
+      teacherPassError.classList.remove("show");
+      teacherLockView.classList.remove("hidden");
+      teacherKeyView.classList.add("hidden");
+      teacherModalBox.classList.remove("shake");
+    }
+
+    function openTeacherModal() {
+      resetTeacherModal();
+      teacherModal.classList.add("open");
+      setTimeout(() => teacherPassInput.focus(), 50);
+    }
+
+    function closeTeacherModal() {
+      teacherModal.classList.remove("open");
+      resetTeacherModal();
+    }
+
+    function unlockTeacherKey() {
+      const entered = teacherPassInput.value.trim().toUpperCase();
+      if (entered === "BLACK") {
+        teacherPassError.classList.remove("show");
+        teacherLockView.classList.add("hidden");
+        teacherKeyView.classList.remove("hidden");
+      } else {
+        teacherModalBox.classList.remove("shake");
+        void teacherModalBox.offsetWidth;
+        teacherModalBox.classList.add("shake");
+        teacherPassError.textContent = "Access denied. Invalid password.";
+        teacherPassError.classList.add("show");
+        teacherPassInput.select();
+      }
+    }
+
+    openTeacherBtn.addEventListener("click", openTeacherModal);
+    closeTeacherBtn.addEventListener("click", closeTeacherModal);
+    unlockTeacherBtn.addEventListener("click", unlockTeacherKey);
+    teacherPassInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockTeacherKey();
+    });
     teacherModal.addEventListener("click", (e) => {
-      if (e.target === teacherModal) teacherModal.classList.remove("open");
+      if (e.target === teacherModal) closeTeacherModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && teacherModal.classList.contains("open")) {
+        closeTeacherModal();
+      }
     });
 
     copyKeyBtn.addEventListener("click", async () => {
