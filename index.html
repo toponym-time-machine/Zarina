@@ -3,1172 +3,3674 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MISSION 1 — THE SECRET PASSWORD</title>
+  <title>BEYOND THE WORDS — CULTURE LAB | Grade 9 B1 Mission Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #060a12;
-      --bg-card: rgba(15, 23, 42, 0.82);
-      --bg-card-hover: rgba(22, 33, 58, 0.92);
-      --border: rgba(56, 189, 248, 0.22);
-      --border-bright: rgba(56, 189, 248, 0.6);
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.35);
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.35);
-      --rose: #f43f5e;
-      --rose-glow: rgba(244, 63, 94, 0.3);
-      --amber: #f59e0b;
-      --amber-glow: rgba(245, 158, 11, 0.3);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      --bg-app: #eef1f5;
+      --bg-page: #ffffff;
+      --bg-cream: #faf8f5;
+      --ink: #1e293b;
+      --ink-muted: #475569;
+      --ink-light: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+
+      /* Brand & Module Colors */
+      --navy: #0f2942;
+      --navy-mid: #1e3a5f;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+
+      --m1: #0d9488;
+      --m1-soft: #f0fdfa;
+      --m2: #4f46e5;
+      --m2-soft: #eef2ff;
+      --m3: #c2410c;
+      --m3-soft: #fff7ed;
+      --m4: #be185d;
+      --m4-soft: #fdf2f8;
+      --m5: #0369a1;
+      --m5-soft: #f0f9ff;
+      --m6: #9f1239;
+      --m6-soft: #fff1f2;
+      --teacher: #3f6212;
+      --teacher-soft: #f7fee7;
+
+      --shadow-page: 0 12px 32px rgba(15, 41, 66, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.6;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.07), transparent 40%),
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
     }
 
-    /* Confetti Canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    /* Top Navigation Bar */
+    /* Top Sticky Navigation Bar */
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 920px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 41, 66, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 20px 8px;
-      gap: 12px;
-    }
-
-    .case-badge {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 6px;
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      animation: pulse 1.8s infinite;
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+      text-decoration: none;
+      color: #fff;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+    .brand-badge {
+      background: var(--gold);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
     }
 
-    .teacher-btn {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--amber);
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 7px 14px;
-      border-radius: 8px;
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
       gap: 6px;
     }
 
-    .teacher-btn:hover {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: var(--amber);
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+    .btn-mini {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Container */
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 12px 20px 64px;
+    .btn-mini:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
     }
 
-    /* Hero Header */
-    .hero {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-mono);
-      font-size: clamp(1.5rem, 4vw, 2.35rem);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #ffffff, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      max-width: 650px;
-      margin: 0 auto;
-      font-size: 0.98rem;
-    }
-
-    /* Sticky Vault */
-    .vault-wrapper {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
-      margin-bottom: 28px;
-    }
-
-    .vault {
-      background: rgba(10, 16, 30, 0.92);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-bright);
-      border-radius: 16px;
-      padding: 16px 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.12);
-    }
-
-    .vault-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .vault-title {
-      color: var(--cyan);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-    }
-
-    .slots {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      max-width: 440px;
-      margin: 0 auto 12px;
-    }
-
-    .slot {
-      aspect-ratio: 1 / 1;
-      max-height: 68px;
-      border-radius: 12px;
-      border: 1.5px dashed rgba(148, 163, 184, 0.35);
-      background: rgba(15, 23, 42, 0.75);
+    /* Main Workbook Container */
+    .workbook-wrap {
+      max-width: 960px;
+      margin: 28px auto 64px;
+      padding: 0 16px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
+      gap: 32px;
+    }
+
+    /* Booklet Page Sheet */
+    .page-sheet {
+      background: var(--bg-page);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-page);
+      border: 1px solid var(--border-soft);
+      padding: 36px 42px 28px;
       position: relative;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .slot-num {
-      position: absolute;
-      top: 5px;
-      left: 8px;
-      font-size: 0.65rem;
-      color: var(--text-muted);
-    }
-
-    .slot-char {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .slot.unlocked {
-      border-style: solid;
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.14);
-      box-shadow: 0 0 18px var(--emerald-glow);
-      transform: translateY(-2px);
-    }
-
-    .slot.unlocked .slot-char {
-      color: #ffffff;
-      text-shadow: 0 0 10px var(--emerald);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      background: rgba(148, 163, 184, 0.15);
-      border-radius: 999px;
       overflow: hidden;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      transition: width 0.4s ease;
+    .page-sheet.hidden-by-filter {
+      display: none;
     }
 
-    /* Clues List */
-    .clues-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .clue-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      transition: all 0.25s ease;
-      position: relative;
-    }
-
-    .clue-card:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(56, 189, 248, 0.4);
-    }
-
-    .clue-card.solved {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(11, 28, 28, 0.78);
-    }
-
-    .clue-card.shake,
-    .modal.shake {
-      animation: shake 0.42s ease;
-      border-color: var(--rose);
-      box-shadow: 0 0 18px var(--rose-glow);
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .clue-top {
+    /* Top Running Header inside each page */
+    .page-running-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-
-    .clue-tag {
-      color: var(--cyan);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--accent, var(--navy));
+      font-size: 11.5px;
+      font-weight: 800;
       letter-spacing: 0.08em;
-      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent, var(--navy));
     }
 
-    .clue-status {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--text-muted);
-    }
-
-    .clue-card.solved .clue-status {
-      background: rgba(16, 185, 129, 0.18);
-      color: var(--emerald);
+    .page-running-header .series-tag {
+      color: var(--ink-light);
       font-weight: 700;
     }
 
-    .clue-question {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      color: #ffffff;
+    /* Bottom Running Footer inside each page */
+    .page-running-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-light);
     }
 
-    .blank-space {
+    .page-num-badge {
+      background: var(--accent, var(--navy));
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Cover Page Styling (Page 1) */
+    .cover-sheet {
+      background: linear-gradient(155deg, #0b1f35 0%, #153759 58%, #1e4b75 100%);
+      color: #fff;
+      padding: 44px 44px 36px;
+      border: none;
+    }
+
+    .cover-kicker {
       display: inline-block;
-      min-width: 96px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-size: clamp(38px, 6vw, 60px);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+
+    .cover-lab-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 6px 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cover-subtitle {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 0 28px;
+      font-weight: 500;
+    }
+
+    .cover-modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .cover-mod-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.16s ease, background 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cover-mod-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .cover-mod-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fcd34d;
+      letter-spacing: 0.08em;
+    }
+
+    .cover-mod-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .cover-meta-bar {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-align: center;
-      border-bottom: 2px dashed var(--cyan);
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      padding: 0 6px;
-      transition: all 0.25s ease;
+      color: #f8fafc;
+      margin-bottom: 24px;
     }
 
-    .clue-card.solved .blank-space {
-      border-bottom-style: solid;
-      border-color: var(--emerald);
-      color: var(--emerald);
+    .cover-team-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
     }
 
-    .options-grid {
+    .cover-team-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fde68a;
+      margin: 0 0 12px;
+    }
+
+    .team-inputs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
-    @media (max-width: 620px) {
-      .options-grid {
+    .team-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .team-input-row span {
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    .team-input-row input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 2px 4px;
+      outline: none;
+    }
+
+    .team-input-row input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .cover-footer-strip {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Typography & Section Blocks */
+    h1.doc-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .doc-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .meta-pill {
+      background: var(--accent-soft, #f1f5f9);
+      color: var(--accent, var(--navy));
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent, var(--navy));
+      background: var(--accent-soft, #f1f5f9);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .info-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent, var(--navy));
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent, var(--navy));
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Authentic Extract & B1 Adaptation Grid */
+    .extract-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .extract-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .extract-box.adaptation {
+      background: var(--accent-soft, #f8fafc);
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+
+    .extract-quote {
+      font-family: 'Merriweather', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #0f172a;
+      margin: 6px 0 8px;
+    }
+
+    .adaptation-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 8px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table.lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+    }
+
+    table.lab-table th {
+      background: var(--accent, var(--navy));
+      color: #fff;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+    }
+
+    table.lab-table td {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    table.lab-table tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    /* Stage Badges (PRE / WHILE / POST) */
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .stage-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .stage-badge {
+      flex-shrink: 0;
+      background: var(--accent, var(--navy));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .stage-text {
+      font-size: 14px;
+    }
+
+    /* Student Output & Interactive Worksheet Boxes */
+    .output-section {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+
+    .output-header {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent, var(--navy));
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .word-counter {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-light);
+      background: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .word-counter.in-range {
+      color: #15803d;
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    textarea.ws-input,
+    input.ws-line {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea.ws-input {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    textarea.ws-input:focus,
+    input.ws-line:focus {
+      outline: none;
+      border-color: var(--accent, var(--navy));
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.08);
+    }
+
+    /* Compass 2x2 Grid (Mission 1A) */
+    .compass-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .compass-cell {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    /* Exit Check Box */
+    .exit-check-box {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .exit-check-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+
+    .exit-check-q {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    /* Image Slot Containers (image1.png, image2.png, image3.png, image4.png) */
+    .image-slot-card {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .image-slot-card img {
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .image-placeholder-fallback {
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--ink-muted);
+    }
+
+    .image-filename-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    /* Interactive Instagram Worksheet Mockup (Page 11) */
+    .ig-mockup {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .ig-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .ig-profile-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .ig-avatar-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .ig-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink-muted);
+      padding: 4px;
+    }
+
+    .ig-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .ig-stat-box input {
+      width: 100%;
+      text-align: center;
+      font-weight: 800;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 4px;
+    }
+
+    .ig-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .ig-post-tile {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ig-post-tile textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      resize: none;
+      outline: none;
+      min-height: 54px;
+    }
+
+    /* Postcards 2x2 Grid (Page 13) */
+    .postcards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .postcard-item {
+      background: #fffdf9;
+      border: 1.5px solid #d6c7b2;
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .postcard-stamp {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: 1.5px dashed #b45309;
+      color: #b45309;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    .postcard-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--m3);
+      letter-spacing: 0.05em;
+      margin: 0 0 8px;
+    }
+
+    .postcard-letter {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: #fff;
+      border: 1px solid #ede4d7;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Team Cards Grid (Page 17, 19) */
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .mini-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent, var(--navy));
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    /* Emotion Journey Map (Page 16) */
+    .emotion-map-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 12px 0 16px;
+    }
+
+    .emotion-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .emotion-select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    /* Drawing Canvas (Page 17) */
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2.5px #0f172a;
+    }
+
+    #designCanvas {
+      width: 100%;
+      height: 200px;
+      background: #fff;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      cursor: crosshair;
+      display: block;
+    }
+
+    /* Revealable Support Box (Page 15) */
+    details.reveal-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    details.reveal-box summary {
+      font-weight: 800;
+      font-size: 13px;
+      color: #166534;
+      cursor: pointer;
+    }
+
+    details.reveal-box p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+    }
+
+    /* Teacher Notes Styling */
+    .teacher-sheet {
+      background: #fcfdf9;
+      border-top: 5px solid var(--teacher);
+    }
+
+    /* Rubric Score Selector (Page 31) */
+    .rubric-calc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin: 14px 0;
+    }
+
+    .rubric-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .rubric-inputs label {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rubric-inputs select {
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: none;
+      font-weight: 700;
+    }
+
+    .defence-timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #fcd34d;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .page-sheet {
+        padding: 24px 18px 20px;
+      }
+      .cover-sheet {
+        padding: 28px 20px;
+      }
+      .cover-modules-grid,
+      .team-inputs,
+      .extract-grid,
+      .compass-grid,
+      .postcards-grid,
+      .three-col-grid,
+      .two-col-grid,
+      .checklist-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .option-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 15px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--text-main);
-      font-size: 0.98rem;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
-
-    .opt-key {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.85rem;
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--cyan);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .option-btn.correct {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.2);
-      color: #ffffff;
-    }
-
-    .option-btn.correct .opt-key {
-      background: var(--emerald);
-      color: #042f2e;
-    }
-
-    .option-btn.wrong {
-      border-color: var(--rose);
-      background: rgba(244, 63, 94, 0.16);
-      color: #fecdd3;
-    }
-
-    .option-btn.wrong .opt-key {
-      background: var(--rose);
-      color: #ffffff;
-    }
-
-    .feedback-box {
-      margin-top: 12px;
-      font-size: 0.9rem;
-      padding: 10px 14px;
-      border-radius: 8px;
-      display: none;
-    }
-
-    .feedback-box.show {
-      display: block;
-    }
-
-    .feedback-box.error {
-      background: rgba(244, 63, 94, 0.12);
-      border-left: 3px solid var(--rose);
-      color: #fda4af;
-    }
-
-    .feedback-box.success {
-      background: rgba(16, 185, 129, 0.12);
-      border-left: 3px solid var(--emerald);
-      color: #6ee7b7;
-    }
-
-    /* Decryption Terminal */
-    .terminal {
-      background: #070d19;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
-    }
-
-    .terminal.ready {
-      border-color: var(--cyan);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.18);
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-    .dot.red { background: #ef4444; }
-    .dot.yellow { background: #f59e0b; }
-    .dot.green { background: #10b981; }
-
-    .terminal-title {
-      margin-left: 6px;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-    }
-
-    .terminal-desc {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .terminal-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .terminal-input {
-      flex: 1;
-      min-width: 180px;
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(15, 23, 42, 0.9);
-      color: #ffffff;
-      outline: none;
-    }
-
-    .terminal-input:focus:not(:disabled) {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan-glow);
-    }
-
-    .terminal-input:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary, .btn-secondary, .btn-amber {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 12px 20px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #041322;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.1);
-      box-shadow: 0 0 18px var(--cyan-glow);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid var(--border-bright);
-      color: var(--cyan);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: rgba(56, 189, 248, 0.22);
-    }
-
-    .btn-secondary:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .btn-amber {
-      background: linear-gradient(135deg, var(--amber), #d97706);
-      color: #1f1202;
-    }
-
-    .btn-amber:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 0 18px var(--amber-glow);
-    }
-
-    .mission-complete {
-      display: none;
-      margin-top: 20px;
-      padding: 20px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid var(--emerald);
-      text-align: center;
-    }
-
-    .mission-complete.show {
-      display: block;
-      animation: fadeIn 0.4s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .mission-complete h2 {
-      font-family: var(--font-mono);
-      color: var(--emerald);
-      margin-bottom: 6px;
-      font-size: 1.35rem;
-    }
-
-    .mission-complete p {
-      color: #d1fae5;
-      margin-bottom: 14px;
-    }
-
-    /* Teacher Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #0f172a;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 16px;
-      max-width: 480px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-      padding-bottom: 12px;
-    }
-
-    .modal-header h3 {
-      font-family: var(--font-mono);
-      color: var(--amber);
-      font-size: 1.05rem;
-    }
-
-    .close-modal {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .close-modal:hover {
-      color: #ffffff;
-    }
-
-    .teacher-lock-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .teacher-lock-controls {
-      display: flex;
-      gap: 10px;
-    }
-
-    .teacher-pass-input {
-      flex: 1;
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      background: #060a12;
-      color: #ffffff;
-      outline: none;
-    }
-
-    .teacher-pass-input:focus {
-      border-color: var(--amber);
-      box-shadow: 0 0 12px var(--amber-glow);
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .key-block {
-      font-family: var(--font-mono);
-      background: #060a12;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      white-space: pre-line;
-      margin-bottom: 16px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
+    @media print {
+      .topbar,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .workbook-wrap {
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+      .page-sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        page-break-after: always;
+      }
     }
   </style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
 
-  <header class="topbar">
-    <div class="case-badge">
-      <span class="pulse-dot"></span>
-      <span>CASE FILE #01 // DIGITAL FORENSICS</span>
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#page-1" class="brand-mini" onclick="filterSection('all')">
+        <span>BEYOND THE WORDS</span>
+        <span class="brand-badge">CULTURE LAB</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Booklet sections">
+        <button class="nav-pill active" data-filter="all" onclick="filterSection('all')">All 31 Pages</button>
+        <button class="nav-pill" data-filter="intro" onclick="filterSection('intro')">Start</button>
+        <button class="nav-pill" data-filter="m1" onclick="filterSection('m1')">01 Fair play</button>
+        <button class="nav-pill" data-filter="m2" onclick="filterSection('m2')">02 Hidden</button>
+        <button class="nav-pill" data-filter="m3" onclick="filterSection('m3')">03 Names</button>
+        <button class="nav-pill" data-filter="m4" onclick="filterSection('m4')">04 Colours</button>
+        <button class="nav-pill" data-filter="m5" onclick="filterSection('m5')">05 Spoken</button>
+        <button class="nav-pill" data-filter="m6" onclick="filterSection('m6')">06 Newsroom</button>
+        <button class="nav-pill" data-filter="teacher" onclick="filterSection('teacher')">Teacher Notes</button>
+        <button class="nav-pill" data-filter="end" onclick="filterSection('end')">Refs & Defence</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-mini" onclick="window.print()">Print / PDF</button>
+        <button class="btn-mini" onclick="clearAllProgress()">Reset</button>
+      </div>
     </div>
-    <button class="teacher-btn" id="open-teacher-btn" type="button">
-      🔑 Teacher’s Answer Key
-    </button>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>MISSION 1 — THE SECRET PASSWORD</h1>
-      <p>
-        <strong>Task:</strong> Choose the correct answer. Each correct answer gives you one letter.
-        Collect all five letters to discover the secret password!
-      </p>
+  <main class="workbook-wrap">
+
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <section id="page-1" class="page-sheet cover-sheet" data-section="intro">
+      <div class="cover-kicker">MIDTERM ASSESSMENT II / TEACHING RESOURCE</div>
+      <h1 class="cover-title">BEYOND THE WORDS</h1>
+      <div class="cover-lab-pill">CULTURE LAB</div>
+      <p class="cover-subtitle">An English-language mission book for an international school exchange</p>
+
+      <div class="cover-modules-grid">
+        <a href="#page-3" class="cover-mod-card" onclick="filterSection('all')">
+          <span class="cover-mod-num">MODULE 01</span>
+          <span class="cover-mod-name">Fair play</span>
+        </a>
+        <a href="#page-6" class="cover-mod-card" onclick="filterSection('all')">
+          <span class="cover-mod-num">MODULE 02</span>
+          <span class="cover-mod-name">Hidden meanings</span>
+        </a>
+        <a href="#page-9" class="cover-mod-card" onclick="filterSection('all')">
+          <span class="cover-mod-num">MODULE 03</span>
+          <span class="cover-mod-name">Names & memory</span>
+        </a>
+        <a href="#page-14" class="cover-mod-card" onclick="filterSection('all')">
+          <span class="cover-mod-num">MODULE 04</span>
+          <span class="cover-mod-name">Colour codes</span>
+        </a>
+        <a href="#page-18" class="cover-mod-card" onclick="filterSection('all')">
+          <span class="cover-mod-num">MODULE 05</span>
+          <span class="cover-mod-name">Conversation</span>
+        </a>
+        <a href="#page-21" class="cover-mod-card" onclick="filterSection('all')">
+          <span class="cover-mod-num">MODULE 06</span>
+          <span class="cover-mod-name">School newsroom</span>
+        </a>
+      </div>
+
+      <div class="cover-meta-bar">
+        GRADE 9  |  AGES 14–15  |  CEFR B1  |  12 ORIGINAL ACTIVITIES
+      </div>
+
+      <div class="cover-team-box">
+        <div class="cover-team-title">Created by a team of exactly three students:</div>
+        <div class="team-inputs">
+          <label class="team-input-row">
+            <span>1.</span>
+            <input type="text" data-save="team_student_1" placeholder="Full name of Student 1" />
+          </label>
+          <label class="team-input-row">
+            <span>2.</span>
+            <input type="text" data-save="team_student_2" placeholder="Full name of Student 2" />
+          </label>
+          <label class="team-input-row">
+            <span>3.</span>
+            <input type="text" data-save="team_student_3" placeholder="Full name of Student 3" />
+          </label>
+        </div>
+      </div>
+
+      <div class="cover-footer-strip">
+        Student worksheets  •  Teacher notes  •  Authentic text adaptations  •  Assessment
+      </div>
     </section>
 
-    <!-- Sticky Secret Password Vault -->
-    <section class="vault-wrapper" aria-label="Secret Password Vault">
-      <div class="vault">
-        <div class="vault-header">
-          <span class="vault-title">SECRET PASSWORD VAULT</span>
-          <span id="progress-label">0 / 5 LETTERS COLLECTED</span>
+    <!-- ==================== PAGE 2: START HERE ==================== -->
+    <section id="page-2" class="page-sheet" style="--accent: var(--navy); --accent-soft: #f1f5f9;" data-section="intro">
+      <div class="page-running-header">
+        <span>START HERE</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Your exchange mission</h1>
+      <p class="doc-subtitle">Methodological introduction & contents</p>
+
+      <div class="info-card">
+        <h3>THE BIG IDEA</h3>
+        <p>You are preparing an international school exchange festival. Each mission helps you understand a hidden cultural message and produce one useful item for the exchange. Collect six evidence pieces in a <strong>Culture Passport</strong>.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Aim & learning outcomes</h4>
+          <p>Grade 9 learners (ages 14–15), CEFR B1, in Kazakhstan. Learners will identify culturally marked language, explain literal and cultural meanings with evidence, compare English-speaking and Kazakh contexts without stereotypes, negotiate meaning orally, and adapt written messages for different audiences.</p>
         </div>
-        <div class="slots" id="vault-slots">
-          <div class="slot" data-index="0"><span class="slot-num">#1</span><span class="slot-char">?</span></div>
-          <div class="slot" data-index="1"><span class="slot-num">#2</span><span class="slot-char">?</span></div>
-          <div class="slot" data-index="2"><span class="slot-num">#3</span><span class="slot-char">?</span></div>
-          <div class="slot" data-index="3"><span class="slot-num">#4</span><span class="slot-char">?</span></div>
-          <div class="slot" data-index="4"><span class="slot-num">#5</span><span class="slot-char">?</span></div>
+        <div class="mini-card">
+          <h4>Why a linguocultural approach?</h4>
+          <p>Language expresses, stores and transmits culture. A <strong>linguocultureme</strong> connects linguistic form with cultural knowledge; learners move from literal meaning to associations, contextual interpretation and appropriate use. <strong>Big C culture</strong> includes literature, history and institutions; <strong>Little c culture</strong> includes everyday norms, politeness and communication. Linguocultural competence means interpreting cultural meaning; intercultural competence means comparing perspectives, mediating differences and communicating respectfully.</p>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>How to teach with this booklet</h3>
+        <p>Use one 45-minute lesson per module: 5–7 min input, 8–20 min per mission, 5 min reflection and feedback. Use CLT, project-based learning, case-based learning, CLIL, museum dialogue, ethnographic observation, concept mapping and simulation. Receptive tasks have pre-, while- and post-stages. Rotate <em>reader</em>, <em>interpreter</em> and <em>reporter</em> roles in groups of three. The teacher models decoding, then students apply it. All classroom scenarios are original; genuine extracts are marked and adapted.</p>
+      </div>
+
+      <span class="section-label">Contents</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th>Module / focus</th>
+              <th style="width: 110px;">Pages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#page-3" style="color:inherit;font-weight:700;">1 Cultural Concepts and the Linguistic Worldview</a></td>
+              <td>3–5</td>
+            </tr>
+            <tr>
+              <td><a href="#page-6" style="color:inherit;font-weight:700;">2 Language and Cultural Meaning</a></td>
+              <td>6–8</td>
+            </tr>
+            <tr>
+              <td><a href="#page-9" style="color:inherit;font-weight:700;">3 Proper Names as Carriers of Cultural Memory</a></td>
+              <td>9–13</td>
+            </tr>
+            <tr>
+              <td><a href="#page-14" style="color:inherit;font-weight:700;">4 Holidays and Cultural Codes: colour</a></td>
+              <td>14–17</td>
+            </tr>
+            <tr>
+              <td><a href="#page-18" style="color:inherit;font-weight:700;">5 Culture in Spoken Interaction</a></td>
+              <td>18–20</td>
+            </tr>
+            <tr>
+              <td><a href="#page-21" style="color:inherit;font-weight:700;">6 Culture in Written Genres and Academic Discourse</a></td>
+              <td>21–23</td>
+            </tr>
+            <tr>
+              <td><a href="#page-24" style="color:inherit;font-weight:700;">Teacher notes and keys • References • Defence</a></td>
+              <td>24–31</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">02</span>
       </div>
     </section>
 
-    <!-- 5 Clues -->
-    <section class="clues-list" id="clues-container"></section>
-
-    <!-- Decryption Terminal -->
-    <section class="terminal" id="terminal-box">
-      <div class="terminal-bar">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-        <span class="terminal-title">DECRYPTION TERMINAL</span>
+    <!-- ==================== PAGE 3: MODULE 01 / INPUT ==================== -->
+    <section id="page-3" class="page-sheet" style="--accent: var(--m1); --accent-soft: var(--m1-soft);" data-section="m1">
+      <div class="page-running-header">
+        <span>MODULE 01 / INPUT</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
       </div>
-      <p class="terminal-desc" id="terminal-status">
-        [LOCKED] Solve all 5 clues above to unlock the password terminal.
-      </p>
-      <div class="terminal-controls">
-        <input
-          type="text"
-          id="password-input"
-          class="terminal-input"
-          maxlength="5"
-          placeholder="_____"
-          disabled
-          autocomplete="off"
-        />
-        <button type="button" id="autofill-btn" class="btn-secondary" disabled>
-          AUTO-FILL LETTERS
-        </button>
-        <button type="button" id="decrypt-btn" class="btn-primary" disabled>
-          DECRYPT
-        </button>
-      </div>
-      <div class="feedback-box error" id="terminal-error"></div>
 
-      <div class="mission-complete" id="mission-complete">
-        <h2>ACCESS GRANTED — SECRET PASSWORD: BLACK</h2>
-        <p>All five letters decrypted. Mission 1 completed with 100% accuracy!</p>
-        <button type="button" id="reset-btn" class="btn-secondary">RESET MISSION</button>
+      <h1 class="doc-title">The fairness dilemma</h1>
+      <p class="doc-subtitle">Cultural Concepts and the Linguistic Worldview • 45 min</p>
+
+      <div class="info-card">
+        <h3>LEARNING OBJECTIVES</h3>
+        <p>Build a linguocultural field of FAIRNESS; interpret an idiom and a proverb; compare English and Kazakh images of fairness; justify a fair decision in English.</p>
+      </div>
+
+      <div class="extract-grid">
+        <div class="extract-box">
+          <span class="section-label">AUTHENTIC EXTRACT [1] / International Fair Play Committee</span>
+          <p class="extract-quote">“Fair play is a complex concept that comprises and embodies a number of fundamental values that are not only integral to sport but relevant in everyday life.”</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">B1 ADAPTATION</span>
+          <p style="margin:6px 0 0;font-weight:600;">Fair play means following important values in sport and in everyday life. It includes honest behaviour and respect for others.</p>
+          <p class="adaptation-note"><strong>Adaptation:</strong> replaced complex verbs and abstract phrases with common vocabulary; split the long sentence; retained <em>fair play</em> and the link between sport and daily life. The examples of honesty and respect reflect the source’s wider explanation.</p>
+        </div>
+      </div>
+
+      <span class="section-label">Linguocultural field: FAIRNESS</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">Layer</th>
+              <th style="width: 42%;">English field</th>
+              <th style="width: 43%;">Kazakh field</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Core</strong></td>
+              <td>fairness, justice, equal chance</td>
+              <td>әділдік (justice), теңдік (equality)</td>
+            </tr>
+            <tr>
+              <td><strong>Near core</strong></td>
+              <td>fair play; fair and square; play by the rules</td>
+              <td>адалдық (honesty), әділ шешім (fair decision)</td>
+            </tr>
+            <tr>
+              <td><strong>Periphery</strong></td>
+              <td>a level playing field (equal chances); “Fair’s fair”; value: impartiality</td>
+              <td>“Тура биде туған жоқ” (a just judge has no relatives); value: impartiality</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Cultural decoding & comparison</h4>
+          <p><em>A level playing field</em> uses a sports-ground image: an even surface becomes equal opportunity. The Kazakh proverb [2] draws on the traditional <em>bi</em> (judge and mediator): relatives should not get special treatment. Both suggest impartiality, but the images differ. These are cultural resources, not rules describing every English or Kazakh speaker.</p>
+        </div>
+        <div class="mini-card">
+          <h4>LANGUAGE SUPPORT</h4>
+          <p>Fairness means… / Both expressions value… / The image is different because… / In this case, I would… because…</p>
+        </div>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">03</span>
       </div>
     </section>
+
+    <!-- ==================== PAGE 4: MODULE 01 / MISSION 1A ==================== -->
+    <section id="page-4" class="page-sheet" style="--accent: var(--m1); --accent-soft: var(--m1-soft);" data-section="m1">
+      <div class="page-running-header">
+        <span>MODULE 01 / MISSION 1A</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The fairness compass</h1>
+      <p class="doc-subtitle">Reading → speaking • 13 min • Concept mapping / comparative analysis</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Create a four-direction fairness compass for the exchange sports day.</p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE / 2 min</span>
+          <div class="stage-text">Before reading p. 3, predict: Does fairness always mean giving everyone the same thing? Think of one example.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">WHILE / 5 min</span>
+          <div class="stage-text">Read the authentic extract and B1 version. Underline the shared value words. Use the field on p. 3 to place four different items on your compass: a word, an idiom, a metaphor and a Kazakh proverb.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">POST / 6 min</span>
+          <div class="stage-text">Compare the images and values. In your trio, decide whether giving extra practice time to a new player is fair. Present one reason and one possible objection.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">Your evidence / output — Four-Direction Fairness Compass</div>
+        <div class="compass-grid">
+          <div class="compass-cell">
+            <label class="field-label">NORTH / core word + value</label>
+            <textarea class="ws-input" data-save="m1a_north" placeholder="e.g., fairness / әділдік — equal treatment..."></textarea>
+          </div>
+          <div class="compass-cell">
+            <label class="field-label">EAST / English idiom + meaning</label>
+            <textarea class="ws-input" data-save="m1a_east" placeholder="e.g., fair and square — honestly, by the rules..."></textarea>
+          </div>
+          <div class="compass-cell">
+            <label class="field-label">SOUTH / Kazakh proverb + meaning</label>
+            <textarea class="ws-input" data-save="m1a_south" placeholder="e.g., Тура биде туған жоқ — impartiality..."></textarea>
+          </div>
+          <div class="compass-cell">
+            <label class="field-label">WEST / metaphor + shared value</label>
+            <textarea class="ws-input" data-save="m1a_west" placeholder="e.g., a level playing field — equal chances..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">Explain one shared value without saying that all people in a culture think alike.</p>
+        <input class="ws-line" type="text" data-save="m1a_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">04</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: MODULE 01 / MISSION 1B ==================== -->
+    <section id="page-5" class="page-sheet" style="--accent: var(--m1); --accent-soft: var(--m1-soft);" data-section="m1">
+      <div class="page-running-header">
+        <span>MODULE 01 / MISSION 1B</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The rulebook courtroom</h1>
+      <p class="doc-subtitle">Speaking → writing • 15 min • Case-based learning / CLT</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Make a decision for the exchange festival and write a fair-play rule.</p>
+      </div>
+
+      <div class="extract-box" style="margin-bottom: 14px;">
+        <span class="section-label">CASE FILE</span>
+        <p style="margin:6px 0 0;">Two students want the final place on a quiz team. <strong>Aisha</strong> has the highest practice score. <strong>Ben</strong> missed practice because he was helping at home. The team leader is <strong>Ben’s cousin</strong>.</p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">ROLE TRIAL / 5 min</span>
+          <div class="stage-text">Student A argues for equal rules; B argues for equal opportunity; C is a neutral judge. Use at least one expression from the field. Swap roles after the first decision.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">VERDICT / 5 min</span>
+          <div class="stage-text">Choose a fair solution, explain who may disagree, and write a two-sentence rule using an English expression and its Kazakh comparison.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">CHALLENGE / 5 min</span>
+          <div class="stage-text">Another group tests your rule: what if the cousin has the highest score? Revise the rule if needed.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">Your evidence / output</div>
+        <div class="field-group">
+          <label class="field-label">Our verdict and reasons</label>
+          <textarea class="ws-input" data-save="m1b_verdict" placeholder="Write your team's verdict, reasoning, and possible disagreement..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Our fair-play rule for the Culture Passport</label>
+          <textarea class="ws-input" data-save="m1b_rule" placeholder="Write a two-sentence rule using an English expression and its Kazakh comparison..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">What is the difference between being fair and treating everyone identically?</p>
+        <input class="ws-line" type="text" data-save="m1b_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">05</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: MODULE 02 / INPUT ==================== -->
+    <section id="page-6" class="page-sheet" style="--accent: var(--m2); --accent-soft: var(--m2-soft);" data-section="m2">
+      <div class="page-running-header">
+        <span>MODULE 02 / INPUT</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Words with secret lives</h1>
+      <p class="doc-subtitle">Language and Cultural Meaning • 45 min</p>
+
+      <div class="info-card">
+        <h3>LEARNING OBJECTIVES</h3>
+        <p>Distinguish realia, concepts, connotations, symbols and logoepistemes; interpret culturally marked words and quotations; explain them to exchange visitors.</p>
+      </div>
+
+      <div class="extract-grid">
+        <div class="extract-box">
+          <span class="section-label">AUTHENTIC EXTRACT [3] / Scripps competition rules</span>
+          <p class="extract-quote">“At the school-level, they can also ask for information about the word’s origin.”</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">B1 ADAPTATION</span>
+          <p style="margin:6px 0 0;font-weight:600;">In a school spelling bee, students may ask where a word comes from.</p>
+          <p class="adaptation-note"><strong>Adaptation:</strong> replaced the pronoun with <em>students</em>, clarified the competition setting and changed “information about the word’s origin” to an everyday phrase. Kept the rule and the realia <em>spelling bee</em>.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 26%;">Unit / category</th>
+              <th style="width: 28%;">Literal or basic meaning</th>
+              <th style="width: 46%;">Cultural layer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Spelling bee</strong> / realia</td>
+              <td>A spelling contest</td>
+              <td>US school competition; learning, accuracy, community. “Bee” can mean a shared activity; its exact origin is debated [4].</td>
+            </tr>
+            <tr>
+              <td><strong>Achievement</strong> / concept</td>
+              <td>Doing something successfully</td>
+              <td>Practice, recognition, perseverance; not just winning.</td>
+            </tr>
+            <tr>
+              <td><strong>Trophy</strong> / symbol</td>
+              <td>A prize object</td>
+              <td>Public recognition of effort or success; can be proud or competitive.</td>
+            </tr>
+            <tr>
+              <td><strong>Champion</strong> / connotation</td>
+              <td>A winner or supporter</td>
+              <td>Often admiration; context may suggest pressure.</td>
+            </tr>
+            <tr>
+              <td><strong>“All the world’s a stage”</strong> / logoepisteme [5]</td>
+              <td>Life compared to a theatre</td>
+              <td>Recognisable Shakespeare quotation; people play roles in life.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="extract-box" style="margin-bottom: 12px;">
+        <span class="section-label">SECOND AUTHENTIC EXTRACT [5] / Shakespeare, As You Like It, Act 2, scene 7</span>
+        <p class="extract-quote">“All the world’s a stage,<br>And all the men and women merely players.”</p>
+        <p style="margin:0;font-size:13.5px;"><strong>B1:</strong> Life is like a stage, and people are like actors. The metaphor stays; archaic/poetic wording is simplified.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Compare</h3>
+        <p>A Kazakh language olympiad may also reward knowledge and preparation, but its tasks may differ. Ask classmates what a trophy or a literary quotation means to them; do not assume identical associations.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">06</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: MODULE 02 / MISSION 2A ==================== -->
+    <section id="page-7" class="page-sheet" style="--accent: var(--m2); --accent-soft: var(--m2-soft);" data-section="m2">
+      <div class="page-running-header">
+        <span>MODULE 02 / MISSION 2A</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Lost in translation: visitor hotline</h1>
+      <p class="doc-subtitle">Reading → speaking • 13 min • Cultural decoding / simulation</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Help a visiting student who thinks a spelling bee is about insects.</p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE / 2 min</span>
+          <div class="stage-text">Imagine a poster saying “Join the spelling bee!” Sketch or describe your first interpretation before reading p. 6.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">WHILE / 5 min</span>
+          <div class="stage-text">Read the Scripps extract and B1 adaptation. Find what a student may ask during the competition. Read the language table: separate literal meaning, cultural association and symbol. Identify what a dictionary alone might miss.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">POST / 6 min</span>
+          <div class="stage-text">In trios, one visitor asks confused questions, one volunteer explains, and one observer checks cultural accuracy. Compare with a language olympiad at your school. Change roles.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">Your evidence / output</div>
+        <div class="field-group">
+          <label class="field-label">Literal misunderstanding</label>
+          <textarea class="ws-input" data-save="m2a_misunderstanding" placeholder="What does the visitor literally think 'bee' means?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">What the event actually means + evidence</label>
+          <textarea class="ws-input" data-save="m2a_evidence" placeholder="Explain the competition and what students can ask under the rules..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">
+            <span>A visitor-friendly explanation (30–40 words)</span>
+            <span class="word-counter" data-target="30-40" id="wc_m2a">0 words (target: 30–40)</span>
+          </label>
+          <textarea class="ws-input count-words" data-counter="wc_m2a" data-min="30" data-max="40" data-save="m2a_explanation" placeholder="Write a clear 30–40 word explanation for an exchange visitor..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">What cultural knowledge did you need beyond the translation of “bee”?</p>
+        <input class="ws-line" type="text" data-save="m2a_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">07</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: MODULE 02 / MISSION 2B ==================== -->
+    <section id="page-8" class="page-sheet" style="--accent: var(--m2); --accent-soft: var(--m2-soft);" data-section="m2">
+      <div class="page-running-header">
+        <span>MODULE 02 / MISSION 2B</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The quote that travelled</h1>
+      <p class="doc-subtitle">Reading → speaking → writing • 15 min • Museum dialogue / PBL</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Create a mini exhibit for the exchange festival using a recognisable literary quotation.</p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE / 2 min</span>
+          <div class="stage-text">Imagine life as a theatre. What roles do teenagers play at school and at home?</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">WHILE / 4 min</span>
+          <div class="stage-text">Read the Shakespeare extract and its adaptation on p. 6. Circle the theatre words. Explain what <em>stage</em> and <em>players</em> represent. Identify why the quotation works as a <strong>logoepisteme</strong> (shared cultural knowledge in language).</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">POST / 9 min</span>
+          <div class="stage-text">Design a mini exhibit label for the quotation. Include its source, hidden meaning and a modern school example. Ask your partner to offer a Kazakh or Russian cultural quotation they know; compare the images or values. If unsure, label it “to verify”.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">Your evidence / output</div>
+        <div class="field-group">
+          <label class="field-label">Exhibit title and source</label>
+          <input class="ws-line" type="text" data-save="m2b_title" placeholder="e.g., Life as a Theatre — William Shakespeare, As You Like It (Act 2, Scene 7)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Draw or describe a symbol that shows the hidden meaning</label>
+          <textarea class="ws-input" data-save="m2b_symbol" placeholder="Describe your visual symbol (e.g., theatre masks, a school stage with different hats)..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">
+            <span>Museum label (40–50 words): meaning, context, comparison</span>
+            <span class="word-counter" id="wc_m2b">0 words (target: 40–50)</span>
+          </label>
+          <textarea class="ws-input count-words" data-counter="wc_m2b" data-min="40" data-max="50" data-save="m2b_label" placeholder="Write your 40–50 word museum exhibit label..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">Explain why a literal translation may lose the reference to Shakespeare.</p>
+        <input class="ws-line" type="text" data-save="m2b_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">08</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: MODULE 03 / INPUT ==================== -->
+    <section id="page-9" class="page-sheet" style="--accent: var(--m3); --accent-soft: var(--m3-soft);" data-section="m3">
+      <div class="page-running-header">
+        <span>MODULE 03 / INPUT</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Names that remember</h1>
+      <p class="doc-subtitle">Proper Names as Carriers of Cultural Memory • Grade 9 • B1 • 45 min</p>
+
+      <div class="info-card">
+        <h3>LEARNING OBJECTIVES</h3>
+        <p>Recognise toponyms, precedent names and heortonyms; decode their origins, cultural associations and figurative meanings; use names and idioms in modern contexts.</p>
+      </div>
+
+      <div class="extract-grid">
+        <div class="extract-box">
+          <span class="section-label">AUTHENTIC EXTRACT [6] / United Nations</span>
+          <p class="extract-quote">“International Mother Language Day is observed every year to promote linguistic and cultural diversity and multilingualism.”</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">B1 ADAPTATION</span>
+          <p style="margin:6px 0 0;font-weight:600;">Every year, International Mother Language Day celebrates different languages and cultures and encourages people to use more than one language.</p>
+          <p class="adaptation-note"><strong>Adaptation:</strong> passive voice and abstract vocabulary are simplified; the official name, diversity and multilingualism remain. <em>Epiphany</em> [10] is a traditional religious feast (real heortonym); <em>International Mother Language Day</em> is an awareness day (quasi-heortonym). Compare their purposes with a celebration you know.</p>
+        </div>
+      </div>
+
+      <span class="section-label">Cultural decoding: from name to meaning</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Name / type</th>
+              <th style="width: 34%;">Cultural source</th>
+              <th style="width: 38%;">Modern English meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pandora</strong> / mythological precedent name</td>
+              <td>Greek myth: a container releases troubles.</td>
+              <td><strong>Open Pandora’s box:</strong> cause unexpected problems.</td>
+            </tr>
+            <tr>
+              <td><strong>Achilles</strong> / mythological precedent name</td>
+              <td>Greek hero; a later legend describes his vulnerable heel.</td>
+              <td><strong>Achilles’ heel:</strong> a weak point.</td>
+            </tr>
+            <tr>
+              <td><strong>Rome</strong> / oikonym (city)</td>
+              <td>Ancient Roman road network; imperial centre.</td>
+              <td><strong>All roads lead to Rome:</strong> different ways to reach a goal.</td>
+            </tr>
+            <tr>
+              <td><strong>Troy</strong> / oikonym (city)</td>
+              <td>Trojan War legend: hidden soldiers in a wooden horse.</td>
+              <td><strong>Trojan horse:</strong> a seemingly harmless thing hiding danger.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Form & origin</h4>
+          <p><em>Pandora’s box</em> and <em>Achilles’ heel</em> are possessive noun phrases; <em>open Pandora’s box</em> is a verb phrase; <em>All roads lead to Rome</em> is a proverb; <em>Trojan horse</em> is a noun phrase with a place-derived adjective. Sources: Greek mythology and ancient history [17–20].</p>
+        </div>
+        <div class="mini-card">
+          <h4>CULTURAL BRIDGE</h4>
+          <p>Compare a familiar Kazakh name, such as <strong>Aldar Köse</strong> (a clever folk character), or <strong>Turkistan</strong> (historical heritage). Which associations need explanation for an international visitor? Avoid assuming every speaker knows the same stories.</p>
+        </div>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">09</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10: MODULE 03 / MISSION 3A ==================== -->
+    <section id="page-10" class="page-sheet" style="--accent: var(--m3); --accent-soft: var(--m3-soft);" data-section="m3">
+      <div class="page-running-header">
+        <span>MODULE 03 / MISSION 3A</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">If characters had Instagram</h1>
+      <p class="doc-subtitle">Reading → writing → speaking • 10–12 min • PBL / cultural decoding</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Create a fictional Instagram profile for a culturally significant character. Show why the name has become a cultural symbol, not just a name.</p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE / 2 min</span>
+          <div class="stage-text">Look at the profile template on the next page. Choose <strong>Pandora</strong>, <strong>Achilles</strong>, <strong>Walter Mitty</strong> or a <strong>Jekyll-and-Hyde</strong> fictional character. Predict what people may associate with the name.</div>
+        </div>
+      </div>
+
+      <div class="extract-box" style="margin-bottom: 14px;">
+        <span class="section-label">READING CARDS</span>
+        <p style="margin:6px 0 0;font-size:13.5px;">
+          <strong>Pandora:</strong> a figure in Greek myth whose curiosity releases troubles.<br>
+          <strong>Achilles:</strong> a Greek hero whose heel is a vulnerable point in a later legend.<br>
+          <strong>Walter Mitty:</strong> a literary character created by James Thurber who imagines heroic adventures.<br>
+          <strong>Jekyll and Hyde:</strong> characters from Robert Louis Stevenson’s story representing contrasting sides of one person. [8–9, 17–18]
+        </p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">WHILE / 3 min</span>
+          <div class="stage-text">Read the relevant card. Identify the original source, one character trait, one cultural association and a modern expression. Explain whether its connotation is positive, negative or context-dependent.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">POST / 5–7 min</span>
+          <div class="stage-text">In groups of three, design the profile on the next page. Write a username and a 2–3 line bio, draw at least two posts, add three hashtags and create one caption using the related expression. Explain the profile to classmates; compare the character with a figure from Kazakh culture.</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Example: a fictional profile</h3>
+        <p>
+          <strong>@achilles_hero</strong><br>
+          <strong>Bio:</strong> A legendary warrior with one weak spot. #GreekMyth #Courage #WeakPoint<br>
+          <strong>Caption:</strong> Public speaking is my Achilles’ heel.<br>
+          <strong>Cultural meaning:</strong> the name reminds people that even strong people can have a weakness.
+        </p>
+      </div>
+
+      <div class="output-section">
+        <div class="field-group">
+          <label class="field-label">My cultural comparison / what the name symbolises</label>
+          <textarea class="ws-input" data-save="m3a_comparison" placeholder="Compare the character with a figure from Kazakh culture and explain what the name symbolises..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">Which clue in your profile helps a visitor understand the name’s figurative meaning?</p>
+        <input class="ws-line" type="text" data-save="m3a_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">10</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 11: MODULE 03 / WORKSHEET 3A ==================== -->
+    <section id="page-11" class="page-sheet" style="--accent: var(--m3); --accent-soft: var(--m3-soft);" data-section="m3">
+      <div class="page-running-header">
+        <span>MODULE 03 / WORKSHEET 3A</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Create the profile</h1>
+      <p class="doc-subtitle">Printable template • use a fictional account only; no real social-media login</p>
+
+      <div class="two-col-grid" style="align-items: start;">
+        <!-- Empty Image Slot for image1.png (Instagram template illustration from PDF p. 11) -->
+        <div>
+          <span class="section-label">Worksheet Visual Template (image1)</span>
+          <div class="image-slot-card">
+            <img src="image1.png" alt="Instagram Worksheet Template" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="image-placeholder-fallback" style="display:none;">
+              <span class="image-filename-badge">image1.png</span>
+              <span>Empty photo slot: Instagram profile worksheet template (Page 11)</span>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--ink-muted);margin:6px 0 0;">Source: student-provided worksheet image. Add the origin, cultural meaning and idiom in the bio or a post caption.</p>
+        </div>
+
+        <!-- Interactive Editable Instagram Profile Builder -->
+        <div>
+          <span class="section-label">Interactive Digital Profile Builder</span>
+          <div class="ig-mockup">
+            <div class="ig-top-bar">
+              <span>Instagram</span>
+              <span style="font-size:13px;color:var(--m3);">@<input type="text" data-save="ig_username" placeholder="username" style="border:none;border-bottom:1px solid #cbd5e1;font-weight:700;width:130px;" /></span>
+            </div>
+
+            <div class="ig-profile-row">
+              <div class="ig-avatar-ring">
+                <div class="ig-avatar-inner">Add character photo</div>
+              </div>
+              <div class="ig-stats">
+                <div class="ig-stat-box">
+                  <input type="text" data-save="ig_posts" placeholder="6" />
+                  <div style="font-size:11px;color:var(--ink-muted);">posts</div>
+                </div>
+                <div class="ig-stat-box">
+                  <input type="text" data-save="ig_followers" placeholder="10K" />
+                  <div style="font-size:11px;color:var(--ink-muted);">followers</div>
+                </div>
+                <div class="ig-stat-box">
+                  <input type="text" data-save="ig_following" placeholder="12" />
+                  <div style="font-size:11px;color:var(--ink-muted);">following</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" style="font-size:12px;">Bio (What makes this character iconic?):</label>
+              <textarea class="ws-input" data-save="ig_bio" style="min-height:58px;" placeholder="2–3 line bio with origin, cultural meaning and idiom..."></textarea>
+            </div>
+
+            <div style="font-size:11.5px;font-weight:700;color:var(--ink-muted);margin-top:8px;">Posts grid (Memorable moments • Quotes • Achievements • Fun facts):</div>
+            <div class="ig-posts-grid">
+              <div class="ig-post-tile">
+                <span style="font-size:10px;font-weight:800;color:var(--m3);">POST 1</span>
+                <textarea data-save="ig_post_1" placeholder="Describe image & caption..."></textarea>
+              </div>
+              <div class="ig-post-tile">
+                <span style="font-size:10px;font-weight:800;color:var(--m3);">POST 2</span>
+                <textarea data-save="ig_post_2" placeholder="Describe image & caption..."></textarea>
+              </div>
+              <div class="ig-post-tile">
+                <span style="font-size:10px;font-weight:800;color:var(--m3);">POST 3</span>
+                <textarea data-save="ig_post_3" placeholder="Caption using idiom..."></textarea>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" style="font-size:12px;">Popular hashtags:</label>
+              <input class="ws-line" type="text" data-save="ig_hashtags" placeholder="#Tag1  #Tag2  #Tag3" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">11</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 12: MODULE 03 / MISSION 3B ==================== -->
+    <section id="page-12" class="page-sheet" style="--accent: var(--m3); --accent-soft: var(--m3-soft);" data-section="m3">
+      <div class="page-running-header">
+        <span>MODULE 03 / MISSION 3B</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Cultural postcards</h1>
+      <p class="doc-subtitle">Reading → writing → speaking • 8–10 min • Cultural decoding / CLIL</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Four groups receive a postcard from the past. Decode the hidden meaning and send a reply from the modern world.</p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE / 1 min</span>
+          <div class="stage-text">Look at the postcard illustration and predict what a historical or mythological name can communicate today.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">WHILE / 3 min</span>
+          <div class="stage-text">Read your group’s postcard on the next page. Identify its source, name type, cultural associations and the related English idiom or fixed expression.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">POST / 4–6 min</span>
+          <div class="stage-text">Write a short reply (25–40 words) using the expression in a modern situation. Decorate the postcard, present it briefly and explain a possible Kazakh/Russian equivalent or why there is no exact equivalent.</div>
+        </div>
+      </div>
+
+      <!-- Empty Image Slot for image2.png (Cultural Postcards infographic from PDF p. 12) -->
+      <div class="image-slot-card">
+        <img src="image2.png" alt="Cultural Postcards Visual Reference" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="image-placeholder-fallback" style="display:none;">
+          <span class="image-filename-badge">image2.png</span>
+          <span>Empty photo slot: Cultural Postcards — Postcards from the Past infographic (Page 12)</span>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Cultural Postcards — Aim & Task</h4>
+          <p><strong>Aim:</strong> To explore the history, cultural associations and modern use of culturally significant names.<br>
+          <strong>Your Task:</strong> In your group, create a two-sided postcard about one cultural name (e.g., <em>Rome</em> — Front side: illustration/design; Back side: Origin, Cultural associations, Figurative meaning, Idiom: “All roads lead to Rome.”).<br>
+          <strong>Name list:</strong> Achilles, Romeo, Scrooge, Babylon, Cinderella, Waterloo, Hollywood, Rome.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Steps to follow</h4>
+          <p>
+            <strong>1. Research:</strong> Find the historical background of the name.<br>
+            <strong>2. Analyze:</strong> Identify its cultural associations and figurative meaning.<br>
+            <strong>3. Create:</strong> Design a two-sided postcard (front: illustration; back: key information + a short message using an idiom).<br>
+            <strong>4. Present:</strong> Show your postcard to the class and briefly explain the meaning (1–2 minutes).
+          </p>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--ink-muted);">Visual reference supplied by the project team. Follow the B1 instructions above; each group uses one of the four assigned cards.</p>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">How does a historical or mythological story survive in a modern English expression?</p>
+        <input class="ws-line" type="text" data-save="m3b_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">12</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 13: MODULE 03 / WORKSHEET 3B ==================== -->
+    <section id="page-13" class="page-sheet" style="--accent: var(--m3); --accent-soft: var(--m3-soft);" data-section="m3">
+      <div class="page-running-header">
+        <span>MODULE 03 / WORKSHEET 3B</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Four postcards from the past</h1>
+      <p class="doc-subtitle">Cut out or distribute one card to each group • original classroom texts</p>
+
+      <div class="postcards-grid">
+        <!-- GROUP 1 — PANDORA -->
+        <div class="postcard-item">
+          <span class="postcard-stamp">POSTCARD 01</span>
+          <h3 class="postcard-title">GROUP 1 — PANDORA</h3>
+          <div class="postcard-letter">
+            Dear students,<br>
+            I received a mysterious container that I was not supposed to open. However, my curiosity was stronger than my fear. When I opened it, many troubles escaped into the world.<br>
+            Can you explain what my name means in modern English?<br>
+            <em>Yours, Pandora.</em>
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Origin / name type:</label>
+            <input class="ws-line" type="text" data-save="pc_pandora_origin" placeholder="e.g., Greek myth / mythological precedent name" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Expression / meaning:</label>
+            <input class="ws-line" type="text" data-save="pc_pandora_expr" placeholder="e.g., Open Pandora's box — cause unexpected problems" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">
+              <span>Dear Pandora, (reply 25–40 words)</span>
+              <span class="word-counter" id="wc_pc1">0 w</span>
+            </label>
+            <textarea class="ws-input count-words" data-counter="wc_pc1" data-min="25" data-max="40" data-save="pc_pandora_reply" placeholder="Dear Pandora, ..."></textarea>
+          </div>
+        </div>
+
+        <!-- GROUP 2 — ACHILLES -->
+        <div class="postcard-item">
+          <span class="postcard-stamp">POSTCARD 02</span>
+          <h3 class="postcard-title">GROUP 2 — ACHILLES</h3>
+          <div class="postcard-letter">
+            Dear students,<br>
+            I was a powerful Greek warrior. According to a later legend, almost nothing could hurt me. However, I had one vulnerable spot — my heel.<br>
+            Does my story have a special meaning in your modern world?<br>
+            <em>Yours, Achilles.</em>
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Origin / name type:</label>
+            <input class="ws-line" type="text" data-save="pc_achilles_origin" placeholder="e.g., Greek hero / mythological precedent name" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Expression / meaning:</label>
+            <input class="ws-line" type="text" data-save="pc_achilles_expr" placeholder="e.g., Achilles' heel — a weak point" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">
+              <span>Dear Achilles, (reply 25–40 words)</span>
+              <span class="word-counter" id="wc_pc2">0 w</span>
+            </label>
+            <textarea class="ws-input count-words" data-counter="wc_pc2" data-min="25" data-max="40" data-save="pc_achilles_reply" placeholder="Dear Achilles, ..."></textarea>
+          </div>
+        </div>
+
+        <!-- GROUP 3 — ROME -->
+        <div class="postcard-item">
+          <span class="postcard-stamp">POSTCARD 03</span>
+          <h3 class="postcard-title">GROUP 3 — ROME</h3>
+          <div class="postcard-letter">
+            Dear students,<br>
+            I was the centre of a powerful ancient empire. Many roads connected distant places to me. People travelled along different routes to reach the same destination.<br>
+            Do people still use my name to express this idea?<br>
+            <em>Yours, Rome.</em>
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Origin / name type:</label>
+            <input class="ws-line" type="text" data-save="pc_rome_origin" placeholder="e.g., Ancient Roman Empire / oikonym (city)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Expression / meaning:</label>
+            <input class="ws-line" type="text" data-save="pc_rome_expr" placeholder="e.g., All roads lead to Rome — different ways to a goal" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">
+              <span>Dear Rome, (reply 25–40 words)</span>
+              <span class="word-counter" id="wc_pc3">0 w</span>
+            </label>
+            <textarea class="ws-input count-words" data-counter="wc_pc3" data-min="25" data-max="40" data-save="pc_rome_reply" placeholder="Dear Rome, ..."></textarea>
+          </div>
+        </div>
+
+        <!-- GROUP 4 — TROY -->
+        <div class="postcard-item">
+          <span class="postcard-stamp">POSTCARD 04</span>
+          <h3 class="postcard-title">GROUP 4 — TROY</h3>
+          <div class="postcard-letter">
+            Dear students,<br>
+            My people received a huge wooden horse as a gift. They believed it was harmless, but Greek soldiers were hiding inside it. This gift brought disaster to my city.<br>
+            What can this story teach people in the modern world?<br>
+            <em>Yours, Troy.</em>
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Origin / name type:</label>
+            <input class="ws-line" type="text" data-save="pc_troy_origin" placeholder="e.g., Trojan War legend / oikonym (city)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">Expression / meaning:</label>
+            <input class="ws-line" type="text" data-save="pc_troy_expr" placeholder="e.g., Trojan horse — harmless-looking thing hiding danger" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" style="font-size:12px;">
+              <span>Dear Troy, (reply 25–40 words)</span>
+              <span class="word-counter" id="wc_pc4">0 w</span>
+            </label>
+            <textarea class="ws-input count-words" data-counter="wc_pc4" data-min="25" data-max="40" data-save="pc_troy_reply" placeholder="Dear Troy, ..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:14px;font-weight:700;font-size:13.5px;color:var(--m3);">Present your reply to the class. Listen to other groups and record one new expression.</p>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">13</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 14: MODULE 04 / INPUT ==================== -->
+    <section id="page-14" class="page-sheet" style="--accent: var(--m4); --accent-soft: var(--m4-soft);" data-section="m4">
+      <div class="page-running-header">
+        <span>MODULE 04 / INPUT</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The secret language of colours</h1>
+      <p class="doc-subtitle">Holidays and Cultural Codes • Grade 9 • B1 • 45 min</p>
+
+      <div class="info-card">
+        <h3>LEARNING OBJECTIVES</h3>
+        <p>Interpret colour-related idioms and symbols; distinguish literal meanings and connotations; use historical and cultural evidence to explain colour choices in different contexts.</p>
+      </div>
+
+      <div class="extract-grid">
+        <div class="extract-box">
+          <span class="section-label">AUTHENTIC EXTRACT [11] / Kazakhstan government, State Symbols</span>
+          <p class="extract-quote">“The blue colour of the State Flag of Kazakhstan means pure sky, peace and prosperity, … represents the unity of our country.”</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">B1 ADAPTATION</span>
+          <p style="margin:6px 0 0;font-weight:600;">The blue on Kazakhstan’s flag stands for a clear sky, peace and well-being. The single background colour represents national unity.</p>
+          <p class="adaptation-note"><strong>Adaptation:</strong> simpler vocabulary and shorter sentences preserve the symbolic meaning and the national context (flag adopted in 1992).</p>
+        </div>
+      </div>
+
+      <span class="section-label">Decode the colour code</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Unit</th>
+              <th style="width: 38%;">Literal image / cultural background</th>
+              <th style="width: 38%;">Figurative meaning or connotation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>True colours</strong> [21–22]</td>
+              <td>Actual colours; colours can identify a group, such as a flag.</td>
+              <td>A person’s real character; often negative in everyday idiom, positive in the song.</td>
+            </tr>
+            <tr>
+              <td><strong>Rainbow</strong> [21]</td>
+              <td>A band of colours after rain.</td>
+              <td>In the song: beauty, variety and hope; meaning depends on context.</td>
+            </tr>
+            <tr>
+              <td><strong>Blue / flag</strong> [11]</td>
+              <td>Blue background of the Kazakh flag.</td>
+              <td>Peace, sky, unity.</td>
+            </tr>
+            <tr>
+              <td><strong>White</strong> [23]</td>
+              <td>Wedding clothing in Britain; Queen Victoria’s white dress in 1840 helped popularise the fashion.</td>
+              <td>Wedding tradition; not a universal requirement.</td>
+            </tr>
+            <tr>
+              <td><strong>Red / Lunar New Year</strong> [24]</td>
+              <td>Red envelopes and decorations in Chinese communities.</td>
+              <td>Good fortune, celebration; personal customs vary.</td>
+            </tr>
+            <tr>
+              <td><strong>Green / Nauryz</strong> [25]</td>
+              <td>Spring and new growth; a possible design choice.</td>
+              <td>Renewal and nature; not an official required festival colour.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h3>COMPARATIVE ANALYSIS</h3>
+        <p>The same colour may suggest different things: white at a wedding is not automatically appropriate in every context; blue on a flag differs from <em>feeling blue</em> (sad). Ask people about their preferences rather than assuming national rules.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">14</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 15: MODULE 04 / MISSION 4A ==================== -->
+    <section id="page-15" class="page-sheet" style="--accent: var(--m4); --accent-soft: var(--m4-soft);" data-section="m4">
+      <div class="page-running-header">
+        <span>MODULE 04 / MISSION 4A</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The secret language of colours</h1>
+      <p class="doc-subtitle">Listening → cultural interpretation → speaking • 15–20 min</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Listen, decode and create! Become a music researcher and discover the hidden language of colours in <em>True Colors</em> by Cyndi Lauper.</p>
+      </div>
+
+      <div class="two-col-grid" style="align-items: center;">
+        <div class="extract-box">
+          <span class="section-label">AUTHENTIC LISTENING [21]</span>
+          <p style="margin:6px 0 10px;"><strong>Cyndi Lauper — True Colors (official video).</strong> Play the song or a selected 60–90 second section twice. The recording is the authentic input.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://www.youtube.com/watch?v=LPn0KFlbqX8" target="_blank" rel="noopener" class="nav-pill" style="background:var(--m4);color:#fff;border:none;">Open the official music video</a>
+            <a href="https://www.youtube.com/results?search_query=Cyndi+Lauper+True+Colors+lyrics" target="_blank" rel="noopener" class="nav-pill" style="background:#f1f5f9;color:var(--ink);">Official lyric video (teacher reference)</a>
+          </div>
+        </div>
+
+        <!-- Empty Image Slot for image3.png (QR Code from PDF p. 15) -->
+        <div class="image-slot-card" style="margin:0;">
+          <img src="image3.png" alt="QR Code for Cyndi Lauper - True Colors" style="max-height:140px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="image-placeholder-fallback" style="display:none;padding:16px;">
+            <span class="image-filename-badge">image3.png</span>
+            <span style="font-size:12px;">Empty photo slot: QR code for True Colors video (Page 15)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE-LISTENING / 3–4 min</span>
+          <div class="stage-text"><strong>The Colour of My Soul:</strong> Imagine your personality has a secret colour. Choose one colour and describe it without naming it. Let classmates guess. Predict what the song might be about. Example: “My colour represents energy, courage and strong emotions.”</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">WHILE-LISTENING / 6–7 min</span>
+          <div class="stage-text"><strong>Music Investigation Lab:</strong> Form three teams. Listen once for the general message and again for clues. Each team investigates a different aspect; report one finding.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Team</th>
+              <th style="width: 72%;">Secret mission</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1 / Word Detectives</strong></td>
+              <td>Identify words about colours, light and darkness. Explain their hidden meanings.</td>
+            </tr>
+            <tr>
+              <td><strong>2 / Emotion Hunters</strong></td>
+              <td>Identify emotions and draw their journey from the beginning to the end. Give evidence from the song.</td>
+            </tr>
+            <tr>
+              <td><strong>3 / Culture Decoders</strong></td>
+              <td>Interpret “true colours” and “rainbow”. Explain why the singer uses these symbols.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="reveal-box">
+        <summary>B1 MEANING SUPPORT / reveal after listening (Click to expand)</summary>
+        <p>The singer encourages someone who feels sad or afraid to be themselves. Their real personality is beautiful, and they deserve support. Light and a rainbow can suggest hope. This is a teacher-created summary, not the song’s lyrics; it preserves the central message and colour imagery.</p>
+      </details>
+
+      <p style="font-weight:700;font-size:13.5px;color:var(--m4);">POST-LISTENING: continue with the two contrasting stories and reflection on the next page.</p>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">15</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 16: MODULE 04 / WORKSHEET 4A ==================== -->
+    <section id="page-16" class="page-sheet" style="--accent: var(--m4); --accent-soft: var(--m4-soft);" data-section="m4">
+      <div class="page-running-header">
+        <span>MODULE 04 / WORKSHEET 4A</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">One idiom, two stories</h1>
+      <p class="doc-subtitle">Post-listening • 7 min • contextual analysis / role-play</p>
+
+      <!-- Interactive Emotion Journey Map -->
+      <div class="emotion-map-box">
+        <span class="section-label">Emotion journey map</span>
+        <p style="font-size:13px;margin:4px 0 10px;">Draw a line from the beginning to the end of the song. Label changes in emotion and add a clue from what you hear.</p>
+
+        <div class="emotion-controls no-print">
+          <label>Beginning:
+            <select id="em_beg" class="emotion-select" onchange="updateEmotionChart()">
+              <option value="3">Sad</option>
+              <option value="2">Worried</option>
+              <option value="1">Calm</option>
+              <option value="0">Hopeful</option>
+            </select>
+          </label>
+          <label>Middle:
+            <select id="em_mid" class="emotion-select" onchange="updateEmotionChart()">
+              <option value="2">Worried</option>
+              <option value="1" selected>Calm</option>
+              <option value="0">Hopeful</option>
+              <option value="3">Sad</option>
+            </select>
+          </label>
+          <label>End:
+            <select id="em_end" class="emotion-select" onchange="updateEmotionChart()">
+              <option value="0" selected>Hopeful</option>
+              <option value="1">Calm</option>
+              <option value="2">Worried</option>
+              <option value="3">Sad</option>
+            </select>
+          </label>
+        </div>
+
+        <svg id="emotionSvg" viewBox="0 0 680 180" style="width:100%;max-width:680px;height:auto;display:block;border:1px solid #e2e8f0;border-radius:8px;background:#fcfcfd;">
+          <!-- Grid lines -->
+          <line x1="110" y1="30" x2="640" y2="30" stroke="#e2e8f0" stroke-dasharray="4" />
+          <line x1="110" y1="65" x2="640" y2="65" stroke="#e2e8f0" stroke-dasharray="4" />
+          <line x1="110" y1="100" x2="640" y2="100" stroke="#e2e8f0" stroke-dasharray="4" />
+          <line x1="110" y1="135" x2="640" y2="135" stroke="#e2e8f0" stroke-dasharray="4" />
+          <!-- Y Labels -->
+          <text x="16" y="34" font-size="13" font-weight="700" fill="#be185d">Hopeful</text>
+          <text x="16" y="69" font-size="13" font-weight="700" fill="#0369a1">Calm</text>
+          <text x="16" y="104" font-size="13" font-weight="700" fill="#d97706">Worried</text>
+          <text x="16" y="139" font-size="13" font-weight="700" fill="#475569">Sad</text>
+          <!-- X Labels -->
+          <text x="150" y="168" font-size="13" font-weight="800" fill="#1e293b" text-anchor="middle">Beginning</text>
+          <text x="375" y="168" font-size="13" font-weight="800" fill="#1e293b" text-anchor="middle">Middle</text>
+          <text x="600" y="168" font-size="13" font-weight="800" fill="#1e293b" text-anchor="middle">End</text>
+          <!-- Dynamic Path & Points -->
+          <polyline id="em_line" fill="none" stroke="#be185d" stroke-width="3.5" points="150,135 375,65 600,30" />
+          <circle id="em_p1" cx="150" cy="135" r="7" fill="#be185d" />
+          <circle id="em_p2" cx="375" cy="65" r="7" fill="#be185d" />
+          <circle id="em_p3" cx="600" cy="30" r="7" fill="#be185d" />
+        </svg>
+      </div>
+
+      <span class="section-label">Post-listening — compare the two contexts</span>
+      <div class="two-col-grid">
+        <div class="mini-card" style="border-left: 4px solid #16a34a;">
+          <h4>STORY A — BE YOURSELF</h4>
+          <p>Emma was afraid to show her personality. Her friends encouraged her to <em>show her true colours</em>.<br><strong>Positive connotation:</strong> authenticity and acceptance.</p>
+        </div>
+        <div class="mini-card" style="border-left: 4px solid #dc2626;">
+          <h4>STORY B — A FALSE FRIEND</h4>
+          <p>Jack pretended to be kind, but later betrayed his friend. He finally <em>showed his true colours</em>.<br><strong>Negative connotation:</strong> revealing dishonesty.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Explain why the same expression has different connotations. Find a similar expression in Kazakh or Russian. Create two contrasting situations using a colour idiom (e.g., <em>show your true colours</em>). Act out one without saying the idiom; other teams guess it.</p>
+      </div>
+
+      <div class="output-section">
+        <div class="field-group">
+          <label class="field-label">A similar expression in my language / difference in tone</label>
+          <input class="ws-line" type="text" data-save="m4a_lang_comp" placeholder="e.g., шын бейнесін көрсету / показать своё истинное лицо..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Our two contrasting situations</label>
+          <textarea class="ws-input" data-save="m4a_situations" placeholder="Situation 1 (positive) & Situation 2 (negative)..."></textarea>
+        </div>
+
+        <span class="section-label" style="margin-top:8px;">My Cultural Colour Passport</span>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>My colour of the day</th>
+                <th>New expression</th>
+                <th>Hidden meaning</th>
+                <th>In my culture…</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input class="ws-line" type="text" data-save="m4a_pass_1" placeholder="Colour..." /></td>
+                <td><input class="ws-line" type="text" data-save="m4a_pass_2" placeholder="Idiom..." /></td>
+                <td><input class="ws-line" type="text" data-save="m4a_pass_3" placeholder="Meaning..." /></td>
+                <td><input class="ws-line" type="text" data-save="m4a_pass_4" placeholder="Cultural link..." /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">16</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 17: MODULE 04 / MISSION 4B ==================== -->
+    <section id="page-17" class="page-sheet" style="--accent: var(--m4); --accent-soft: var(--m4-soft);" data-section="m4">
+      <div class="page-running-header">
+        <span>MODULE 04 / MISSION 4B</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Cultural design agency</h1>
+      <p class="doc-subtitle">Create a Brand! • Speaking → writing • 10–15 min • PBL</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>You are an international design agency. Your client needs a culturally appropriate invitation, package or poster for the exchange festival.</p>
+      </div>
+
+      <div class="three-col-grid">
+        <div class="mini-card">
+          <h4>TEAM 1 / UK</h4>
+          <p>Design a wedding invitation for a British couple. Ask about preferences; white is a familiar wedding tradition. [23]</p>
+        </div>
+        <div class="mini-card">
+          <h4>TEAM 2 / CHINA</h4>
+          <p>Design a Lunar New Year gift box for a Chinese family. Red can express good fortune. [24]</p>
+        </div>
+        <div class="mini-card">
+          <h4>TEAM 3 / KAZAKHSTAN</h4>
+          <p>Design a Nauryz celebration poster. Spring renewal is a key theme. [25]</p>
+        </div>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">BRIEF / 2 min</span>
+          <div class="stage-text">Choose three colours. Explain their meanings for your specific client and context. Identify a colour choice that could cause confusion and explain why.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">CREATE / 6–8 min</span>
+          <div class="stage-text">Draw a design on paper or create it in Canva. Add a slogan using a colour idiom that fits the audience, plus a short colour key.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">PITCH / 2–5 min</span>
+          <div class="stage-text">Present the design. Explain your colour decisions and compare one colour with another cultural context. Invite feedback and revise a choice if needed.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">Design canvas — Sketch or paste your design here</div>
+        <div class="canvas-toolbar no-print">
+          <span style="font-size:12px;font-weight:700;">Brush colour:</span>
+          <button type="button" class="color-swatch active" style="background:#0f172a;" onclick="setBrush('#0f172a', this)"></button>
+          <button type="button" class="color-swatch" style="background:#dc2626;" onclick="setBrush('#dc2626', this)"></button>
+          <button type="button" class="color-swatch" style="background:#16a34a;" onclick="setBrush('#16a34a', this)"></button>
+          <button type="button" class="color-swatch" style="background:#0284c7;" onclick="setBrush('#0284c7', this)"></button>
+          <button type="button" class="color-swatch" style="background:#d97706;" onclick="setBrush('#d97706', this)"></button>
+          <button type="button" class="nav-pill" style="background:#fff;color:var(--ink);border-color:#cbd5e1;" onclick="clearDesignCanvas()">Clear Canvas</button>
+        </div>
+        <canvas id="designCanvas" width="820" height="200"></canvas>
+
+        <div class="field-group" style="margin-top:12px;">
+          <label class="field-label">Our slogan / colour idiom</label>
+          <input class="ws-line" type="text" data-save="m4b_slogan" placeholder="e.g., Show your true colours — celebrate together!" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Colour key and one possible misunderstanding</label>
+          <textarea class="ws-input" data-save="m4b_key" placeholder="Explain your 3 colours and one potential cross-cultural misunderstanding..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">Which cultural clue helped your audience interpret the design?</p>
+        <input class="ws-line" type="text" data-save="m4b_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">17</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 18: MODULE 05 / INPUT ==================== -->
+    <section id="page-18" class="page-sheet" style="--accent: var(--m5); --accent-soft: var(--m5-soft);" data-section="m5">
+      <div class="page-running-header">
+        <span>MODULE 05 / INPUT</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Small talk across cultures</h1>
+      <p class="doc-subtitle">Culture in Spoken Interaction • Grade 9 • B1 • 45 min</p>
+
+      <div class="info-card">
+        <h3>LEARNING OBJECTIVES</h3>
+        <p>Identify speech acts, literal meaning and speaker intention; interpret implicature, directness, politeness and forms of address; use small talk and repair intercultural misunderstandings.</p>
+      </div>
+
+      <div class="extract-grid">
+        <div class="extract-box">
+          <span class="section-label">AUTHENTIC EXTRACT [15] / Royal Holloway, Cultural Norms</span>
+          <p class="extract-quote">“Talking about the weather is a common way to make polite small talk.”</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">B1 ADAPTATION</span>
+          <p style="margin:6px 0 0;font-weight:600;">People often start a friendly conversation by talking about the weather.</p>
+          <p class="adaptation-note"><strong>Adaptation:</strong> the expression <em>small talk</em> is explained in familiar vocabulary; the social purpose remains. The source describes a possible UK convention, not a rule for everyone.</p>
+        </div>
+      </div>
+
+      <span class="section-label">Pragmatic decoding</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Utterance</th>
+              <th style="width: 30%;">Literal meaning / speech act</th>
+              <th style="width: 42%;">Possible intended meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>“How are you?”</strong></td>
+              <td>Question about well-being / greeting</td>
+              <td>A short social greeting, or a genuine request for news; relationship and setting matter.</td>
+            </tr>
+            <tr>
+              <td><strong>“Lovely weather, isn’t it?”</strong></td>
+              <td>Comment / small talk</td>
+              <td>Build friendliness, not necessarily request facts.</td>
+            </tr>
+            <tr>
+              <td><strong>“I’m not sure I can.”</strong></td>
+              <td>Statement / indirect refusal</td>
+              <td>May politely decline an invitation; clarify rather than assume.</td>
+            </tr>
+            <tr>
+              <td><strong>“Could I call you Professor Sato?”</strong></td>
+              <td>Question / permission request</td>
+              <td>Checks preferred address; shows respect.</td>
+            </tr>
+            <tr>
+              <td><strong>“Shall we meet around ten?”</strong></td>
+              <td>Suggestion / time arrangement</td>
+              <td>Flexible or approximate start time; agree on an exact time.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h3>CONTEXT MATTERS</h3>
+        <p>Tone, pauses, gestures, eye contact and personal space may affect interpretation. Compare with a Kazakh or Russian greeting. Small talk varies by person, relationship and setting; never assume a speaker’s preference from nationality alone.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">18</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 19: MODULE 05 / MISSION 5A ==================== -->
+    <section id="page-19" class="page-sheet" style="--accent: var(--m5); --accent-soft: var(--m5-soft);" data-section="m5">
+      <div class="page-running-header">
+        <span>MODULE 05 / MISSION 5A</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Small talk across cultures</h1>
+      <p class="doc-subtitle">Speaking • 8–10 min • CLT / role-play / intercultural pragmatics</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION — LET’S BREAK THE ICE!</h3>
+        <p>Work in pairs. Choose one situation. Imagine meeting someone from another culture for the first time. Build a short dialogue that feels respectful and natural.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>SITUATION 1 — USA</h4>
+          <p>You meet an American student at a university open day.</p>
+        </div>
+        <div class="mini-card">
+          <h4>SITUATION 2 — JAPAN</h4>
+          <p>You meet a Japanese professor for the first time at an exchange event.</p>
+        </div>
+        <div class="mini-card">
+          <h4>SITUATION 3 — UK</h4>
+          <p>You meet a British exchange volunteer during a coffee break.</p>
+        </div>
+        <div class="mini-card">
+          <h4>SITUATION 4 — KAZAKHSTAN</h4>
+          <p>You visit a Kazakh family’s home for the first time.</p>
+        </div>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">CREATE / 4–5 min</span>
+          <div class="stage-text">Start with an appropriate greeting, choose a safe small-talk topic, ask 2–3 polite questions, use suitable forms of address and body language, avoid uncomfortable questions and end politely.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">PERFORM / 3–4 min</span>
+          <div class="stage-text">Perform your dialogue. Check whether your partner prefers a first name or title, and notice personal-space cues. The class identifies one successful politeness strategy.</div>
+        </div>
+      </div>
+
+      <span class="section-label">Useful expressions</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th>Starting</th>
+              <th>Keeping it going</th>
+              <th>Ending</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nice to meet you!</td>
+              <td>How interesting!</td>
+              <td>It was lovely talking to you.</td>
+            </tr>
+            <tr>
+              <td>How’s your day going?</td>
+              <td>What about you?</td>
+              <td>Enjoy the rest of your day!</td>
+            </tr>
+            <tr>
+              <td>Lovely weather, isn’t it?</td>
+              <td>Really? Tell me more.</td>
+              <td>Hope to see you again!</td>
+            </tr>
+            <tr>
+              <td>Is this your first time here?</td>
+              <td>How do you like it here?</td>
+              <td>Have a great day!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="output-section">
+        <div class="field-group">
+          <label class="field-label">Our dialogue / keywords</label>
+          <textarea class="ws-input" data-save="m5a_dialogue" placeholder="Write your role-play dialogue or key phrases..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">Which question or form of address worked for this particular person? How would you adapt it for another setting?</p>
+        <input class="ws-line" type="text" data-save="m5a_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">19</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 20: MODULE 05 / MISSION 5B ==================== -->
+    <section id="page-20" class="page-sheet" style="--accent: var(--m5); --accent-soft: var(--m5-soft);" data-section="m5">
+      <div class="page-running-header">
+        <span>MODULE 05 / MISSION 5B</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Spot the misunderstanding</h1>
+      <p class="doc-subtitle">Reading → speaking • 8–10 min • Pragmatic analysis / case-based learning</p>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE-READING / 1 min</span>
+          <div class="stage-text">Predict two different intentions behind “How are you?” When might a speaker expect a short reply?</div>
+        </div>
+      </div>
+
+      <div class="extract-box" style="margin-bottom:14px;">
+        <span class="section-label">READ THE DIALOGUE / original classroom case</span>
+        <p style="margin:6px 0 0;font-size:14px;">
+          <strong>A:</strong> Hi! How are you?<br>
+          <strong>B:</strong> Actually, I’ve had a terrible week. I have family problems, and I haven’t been sleeping well…<br>
+          <strong>A:</strong> Oh… I’m sorry to hear that. I was just saying hello.
+        </p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">WHILE-READING / 3 min</span>
+          <div class="stage-text">Identify A’s literal words, intended meaning, speech act, context and the reason for the misunderstanding. What could B have expected? Is a detailed reply always inappropriate?</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">POST-READING / 4–6 min</span>
+          <div class="stage-text">Rewrite the dialogue twice: a brief greeting between strangers, and a supportive conversation between close friends. Perform one version using appropriate tone and body language. Add a polite repair phrase and a time or personal-space check in a new exchange situation.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="field-group">
+          <label class="field-label">A’s intention / B’s interpretation</label>
+          <textarea class="ws-input" data-save="m5b_intention" placeholder="Compare A's intended speech act with B's interpretation..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Our repaired dialogue (strangers version + close friends version)</label>
+          <textarea class="ws-input" data-save="m5b_repaired" placeholder="Write both versions and include a polite repair phrase..."></textarea>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Reflection — Think Beyond Words</h3>
+        <ol style="margin:6px 0 0;padding-left:20px;font-size:13.5px;">
+          <li>Which topics are appropriate for small talk in different contexts?</li>
+          <li>When might salary, age or relationship questions feel too personal?</li>
+          <li>Why can “How are you?” have different meanings?</li>
+          <li>How can small talk and clarification prevent misunderstanding?</li>
+          <li>How does this compare with conversations you know in Kazakhstan?</li>
+        </ol>
+        <textarea class="ws-input" style="margin-top:10px;" data-save="m5b_reflection" placeholder="Write your reflection notes on questions 1–5..."></textarea>
+      </div>
+
+      <div class="exit-check-box" style="background:#f0f9ff;border-color:#7dd3fc;border-left-color:var(--m5);">
+        <div class="exit-check-title" style="color:var(--m5);">REMEMBER</div>
+        <p style="margin:0;font-size:13.5px;">Cultural awareness means respecting differences, adapting communication and avoiding stereotypes. A short or honest answer may be appropriate depending on trust and context.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">20</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 21: MODULE 06 / INPUT ==================== -->
+    <section id="page-21" class="page-sheet" style="--accent: var(--m6); --accent-soft: var(--m6-soft);" data-section="m6">
+      <div class="page-running-header">
+        <span>MODULE 06 / INPUT</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The exchange newsroom</h1>
+      <p class="doc-subtitle">Culture in Written Genres and Academic Discourse • 45 min</p>
+
+      <div class="info-card">
+        <h3>LEARNING OBJECTIVES</h3>
+        <p>Identify genre, audience and purpose; shift register and organisation; hedge claims, restrict scope, express authorial identity and disagree respectfully using evidence.</p>
+      </div>
+
+      <div class="extract-grid">
+        <div class="extract-box">
+          <span class="section-label">AUTHENTIC EXTRACT [16] / Education Endowment Foundation, Homework</span>
+          <p class="extract-quote">“Setting homework in secondary schools has been studied much more than in primary school and has a positive impact on average.”</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">B1 ADAPTATION</span>
+          <p style="margin:6px 0 0;font-weight:600;">Researchers have studied homework more in secondary schools than in primary schools. On average, homework has a positive effect.</p>
+          <p class="adaptation-note"><strong>Adaptation:</strong> split the long sentence, changed passive to active, and replaced <em>impact</em> with <em>effect</em>. Preserved the comparison and “on average” (not a claim about every student).</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 26%;">Genre / community</th>
+              <th style="width: 39%;">Original classroom model</th>
+              <th style="width: 35%;">Conventions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Student chat / classmates</strong></td>
+              <td>“Homework helps loads! What do you think?”</td>
+              <td>Informal, personal, short; opinion, no evidence.</td>
+            </tr>
+            <tr>
+              <td><strong>School newsletter / families</strong></td>
+              <td>“Our school is exploring how homework supports learning.”</td>
+              <td>Accessible, public-facing, clear purpose; avoid overclaiming.</td>
+            </tr>
+            <tr>
+              <td><strong>Mini research report / school researchers</strong></td>
+              <td>“The evidence suggests that homework may support learning in some secondary school contexts.”</td>
+              <td>Cautious, evidence-focused, formal; limits scope.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Discourse tools</h4>
+          <p>
+            <strong>Hedges:</strong> <em>may, might, suggests, seems, on average</em>.<br>
+            <strong>Scope:</strong> <em>in this class, in some cases, among the students surveyed</em>.<br>
+            <strong>Authorial identity:</strong> “We surveyed…” makes group responsibility visible; “The results suggest…” foregrounds evidence.<br>
+            <strong>Polite disagreement:</strong> “I see your point; however, the evidence does not show that…”
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Compare</h4>
+          <p>English academic genres often value explicit limitations and reader-oriented caution. Kazakh/Russian school reports may have different conventions depending on subject, teacher and institution. Compare actual samples rather than assuming national styles.</p>
+        </div>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">21</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 22: MODULE 06 / MISSION 6A ==================== -->
+    <section id="page-22" class="page-sheet" style="--accent: var(--m6); --accent-soft: var(--m6-soft);" data-section="m6">
+      <div class="page-running-header">
+        <span>MODULE 06 / MISSION 6A</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">One fact, three audiences</h1>
+      <p class="doc-subtitle">Reading → writing • 15 min • Discourse analysis / genre shift</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Turn one research finding into three audience-appropriate messages without changing its meaning.</p>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">PRE / 2 min</span>
+          <div class="stage-text">Who needs information about homework: a friend, a parent, or a researcher? Predict how the wording changes.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">WHILE / 5 min</span>
+          <div class="stage-text">Read the EEF extract and B1 adaptation on p. 21. Underline the scope and evidence marker. Compare the three model genres for audience, purpose, register, organisation and certainty.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">POST / 8 min</span>
+          <div class="stage-text">Write three versions of the same finding: a 15–20 word chat, a 25–35 word school newsletter, and a 35–45 word mini report. Keep “on average” or an equivalent in each. Explain two language changes. Compare your report with a Kazakh or Russian school report you know: identify one similarity or difference in how it signals certainty.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">Your evidence / output</div>
+        <div class="field-group">
+          <label class="field-label">
+            <span>Chat / classmates (15–20 words)</span>
+            <span class="word-counter" id="wc_m6a_1">0 words (target: 15–20)</span>
+          </label>
+          <textarea class="ws-input count-words" data-counter="wc_m6a_1" data-min="15" data-max="20" data-save="m6a_chat" placeholder="Write a 15–20 word informal message to classmates..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">
+            <span>Newsletter / families (25–35 words)</span>
+            <span class="word-counter" id="wc_m6a_2">0 words (target: 25–35)</span>
+          </label>
+          <textarea class="ws-input count-words" data-counter="wc_m6a_2" data-min="25" data-max="35" data-save="m6a_news" placeholder="Write a 25–35 word school newsletter note for parents..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">
+            <span>Mini report / school research team (35–45 words)</span>
+            <span class="word-counter" id="wc_m6a_3">0 words (target: 35–45)</span>
+          </label>
+          <textarea class="ws-input count-words" data-counter="wc_m6a_3" data-min="35" data-max="45" data-save="m6a_report" placeholder="Write a 35–45 word cautious academic mini report..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">Which phrase prevents a generalisation about all students?</p>
+        <input class="ws-line" type="text" data-save="m6a_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">22</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 23: MODULE 06 / MISSION 6B ==================== -->
+    <section id="page-23" class="page-sheet" style="--accent: var(--m6); --accent-soft: var(--m6-soft);" data-section="m6">
+      <div class="page-running-header">
+        <span>MODULE 06 / MISSION 6B</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The claim clinic</h1>
+      <p class="doc-subtitle">Writing → speaking • 15 min • Peer review / case-based learning</p>
+
+      <div class="info-card">
+        <h3>YOUR MISSION</h3>
+        <p>Become a peer reviewer and help a school research team improve an exaggerated claim.</p>
+      </div>
+
+      <div class="extract-grid">
+        <div class="extract-box">
+          <span class="section-label">CASE FILE</span>
+          <p style="margin:6px 0 0;font-size:13.5px;">Fictional survey: <strong>20 Grade 9 students</strong>; 12 said they felt more prepared after homework, 5 said no difference, 3 said less prepared. The survey records <em>feelings</em>, not test results.</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">DRAFT</span>
+          <p class="extract-quote">“Homework always makes every student smarter. Our survey proves it. Anyone who disagrees is wrong.”</p>
+        </div>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <span class="stage-badge">REVIEW / 5 min</span>
+          <div class="stage-text">Mark three problems: certainty, scope and tone. Distinguish opinion from evidence. Identify what the survey cannot prove.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">REWRITE / 6 min</span>
+          <div class="stage-text">Write a 45–60 word mini report with two hedges, a limited claim, authorial “we” or evidence-focused wording, and one polite disagreement.</div>
+        </div>
+        <div class="stage-item">
+          <span class="stage-badge">PEER CONFERENCE / 4 min</span>
+          <div class="stage-text">Read your version to a partner. They suggest one improvement. Respond politely and revise.</div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">Your evidence / output</div>
+        <div class="field-group">
+          <label class="field-label">Three problems (certainty, scope, tone)</label>
+          <textarea class="ws-input" data-save="m6b_problems" placeholder="1. Certainty... 2. Scope... 3. Tone..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">
+            <span>Revised mini report (45–60 words)</span>
+            <span class="word-counter" id="wc_m6b">0 words (target: 45–60)</span>
+          </label>
+          <textarea class="ws-input count-words" data-counter="wc_m6b" data-min="45" data-max="60" data-save="m6b_revised" placeholder="We surveyed 20 Grade 9 students..."></textarea>
+        </div>
+      </div>
+
+      <div class="exit-check-box">
+        <div class="exit-check-title">EXIT CHECK</div>
+        <p class="exit-check-q">Why is cautious language a strength in academic communication rather than a weakness?</p>
+        <input class="ws-line" type="text" data-save="m6b_exit" placeholder="Write your exit check answer..." />
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">23</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 24: TEACHER NOTES / MODULE 01 ==================== -->
+    <section id="page-24" class="page-sheet teacher-sheet" style="--accent: var(--teacher); --accent-soft: var(--teacher-soft);" data-section="teacher">
+      <div class="page-running-header">
+        <span>TEACHER NOTES / MODULE 01</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Fairness: teacher guide</h1>
+      <p class="doc-subtitle">Instructions • expected answers • formative assessment</p>
+
+      <div class="info-card">
+        <h3>METHODS & RATIONALE</h3>
+        <p><strong>Methods:</strong> linguocultural field analysis, comparative and contextual analysis. <strong>Approaches:</strong> concept mapping, case-based learning, CLT.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Preparation and facilitation</h4>
+          <p>Prepare pp. 3–5; ask learners to cover the input until the pre-reading question is answered. Explain core, near core and periphery. Allow Kazakh terms as evidence but require the explanation in English.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Assessment and reflection</h4>
+          <p>Look for four field layers, accurate interpretation, one similarity/difference and a justified decision. Ask: <em>How did the sports and judge images carry cultural values?</em></p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="extract-box">
+          <span class="section-label">Mission A / expected evidence</span>
+          <p style="margin:6px 0 0;font-size:13.5px;"><strong>1A:</strong> Core <em>fairness/әділдік</em>; idiom <em>fair and square</em> = honestly; metaphor <em>level playing field</em> = equal opportunities; proverb means a judge should not favour relatives. A shared value is impartiality. Extra practice can be fair if it removes a disadvantage, but transparent criteria matter.</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">Mission B / sample response</span>
+          <p style="margin:6px 0 0;font-size:13.5px;"><strong>1B:</strong> Possible verdict: use an independent judge and offer both students an equal final trial. Sample rule: <em>“Give everyone a level playing field. As in the Kazakh proverb about a just bi, personal relationships should not decide the result.”</em> Accept a different verdict if reasoned.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>CULTURE PASSPORT</h3>
+        <p><strong>Passport:</strong> fair-play rule. Give feedback on evidence and fairness reasoning, not a single “correct” moral answer.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">24</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 25: TEACHER NOTES / MODULE 02 ==================== -->
+    <section id="page-25" class="page-sheet teacher-sheet" style="--accent: var(--teacher); --accent-soft: var(--teacher-soft);" data-section="teacher">
+      <div class="page-running-header">
+        <span>TEACHER NOTES / MODULE 02</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Hidden meanings: teacher guide</h1>
+      <p class="doc-subtitle">Instructions • expected answers • formative assessment</p>
+
+      <div class="info-card">
+        <h3>METHODS & RATIONALE</h3>
+        <p><strong>Methods:</strong> linguocultural and contextual analysis; cultural decoding. <strong>Approaches:</strong> authentic text-based learning, simulation, museum dialogue, PBL.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Preparation and facilitation</h4>
+          <p>Prepare pp. 6–8. Use the visitor role to reveal missing background knowledge. Explain that a logoepisteme activates a familiar cultural text or reference; recognition differs between individuals. Do not treat “bee” etymology as settled.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Assessment and reflection</h4>
+          <p>Look for category distinction, evidence from the texts, explanation beyond translation and respectful comparison.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="extract-box">
+          <span class="section-label">Mission A / expected evidence</span>
+          <p style="margin:6px 0 0;font-size:13.5px;"><strong>2A:</strong> The competition is about spelling, not insects. Students may ask about word origin under the cited school-level rules. Suggested explanation: <em>“A spelling bee is a word contest. Participants spell words aloud and may ask for information about them. It is a school tradition that can celebrate language learning and practice.”</em> Compare a language olympiad without claiming identical rules.</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">Mission B / sample response</span>
+          <p style="margin:6px 0 0;font-size:13.5px;"><strong>2B:</strong> Stage = life; players = people in different roles. Sample label: <em>“Shakespeare compares life to a theatre in As You Like It. People play different roles, such as friend or student. A similar local quotation might express identity or responsibility, but its source must be checked.”</em> Learners may supply a verified alternative.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>CULTURE PASSPORT</h3>
+        <p><strong>Passport:</strong> mini exhibit label. Ask the visitor what background explanation was most useful.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">25</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 26: TEACHER NOTES / MODULE 03 ==================== -->
+    <section id="page-26" class="page-sheet teacher-sheet" style="--accent: var(--teacher); --accent-soft: var(--teacher-soft);" data-section="teacher">
+      <div class="page-running-header">
+        <span>TEACHER NOTES / MODULE 03</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Names & memory: teacher guide</h1>
+      <p class="doc-subtitle">Instructions • expected answers • formative assessment</p>
+
+      <div class="info-card">
+        <h3>METHODS & RATIONALE</h3>
+        <p>Cultural decoding, comparative, contextual and etymological analysis; CLIL, project-based learning, authentic text-based learning. Learners connect original references to modern communication.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Preparation and facilitation</h4>
+          <p>Print the profile template (p. 11) and four postcards (p. 13). Use the authentic UN extract and adaptation (p. 9) in a short heortonym discussion before the missions. Ask students to classify the two holiday names and explain the different purposes. The postcard and profile texts are original classroom adaptations of cultural background, not authentic historical letters.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Mission 3A — sample response</h4>
+          <p>Achilles is a mythological precedent name. A profile might show a warrior, a heel and a modern moment of vulnerability. Bio: <em>“A strong warrior with one weak spot.”</em> Caption: <em>“Maths is my Achilles’ heel.”</em> The name suggests that even a strong person can be vulnerable. Walter Mitty suggests daydreaming; Jekyll and Hyde suggests contrasting behaviour. Avoid labelling real classmates.</p>
+        </div>
+      </div>
+
+      <span class="section-label">Mission 3B — answer key</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Card</th>
+              <th style="width: 44%;">Origin and figurative meaning</th>
+              <th style="width: 38%;">Possible modern reply</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pandora</strong></td>
+              <td>Mythological name; <em>open Pandora’s box</em> = trigger unexpected problems.</td>
+              <td>Posting the rumour opened Pandora’s box.</td>
+            </tr>
+            <tr>
+              <td><strong>Achilles</strong></td>
+              <td>Mythological name; <em>Achilles’ heel</em> = a weak point.</td>
+              <td>My Achilles’ heel is public speaking.</td>
+            </tr>
+            <tr>
+              <td><strong>Rome</strong></td>
+              <td>Historical city (oikonym); <em>all roads lead to Rome</em> = different ways to reach a goal.</td>
+              <td>We used different methods, but all roads lead to Rome.</td>
+            </tr>
+            <tr>
+              <td><strong>Troy</strong></td>
+              <td>Legendary city (oikonym); <em>Trojan horse</em> = something hiding danger.</td>
+              <td>The fake prize was a Trojan horse.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h3>ASSESSMENT / CULTURE PASSPORT</h3>
+        <p>Assess original source, classification, connotation, modern use, respectful comparison and presentation. <strong>Passport evidence:</strong> profile or postcard reply. Ask how a name can preserve cultural memory.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">26</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 27: TEACHER NOTES / MODULE 04 ==================== -->
+    <section id="page-27" class="page-sheet teacher-sheet" style="--accent: var(--teacher); --accent-soft: var(--teacher-soft);" data-section="teacher">
+      <div class="page-running-header">
+        <span>TEACHER NOTES / MODULE 04</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Colour codes: teacher guide</h1>
+      <p class="doc-subtitle">Instructions • expected answers • authentic listening</p>
+
+      <div class="info-card">
+        <h3>METHODS & RATIONALE</h3>
+        <p>Cultural decoding, contextual, comparative and historical analysis; authentic listening, PBL, CLT. Students interpret symbols in context rather than memorising universal colour meanings.</p>
+      </div>
+
+      <div class="mini-card" style="margin-bottom:14px;">
+        <h4>Preparation and listening</h4>
+        <p>Open the official recording from p. 15. Select a manageable excerpt (60–90 seconds) for repeated listening or play the full song once and replay a shorter section. Do not reveal the B1 summary until after listening. The original song is copyrighted; the booklet provides the official link, not a full lyric transcription. For an offline fallback, read the original summary below; this is a substitute text, not the song.</p>
+      </div>
+
+      <div class="extract-box" style="margin-bottom:14px;">
+        <span class="section-label">TEACHER-CREATED B1 LISTENING FALLBACK</span>
+        <p style="margin:6px 0 0;font-size:13.5px;">Sometimes people feel sad and hide their real personality. A supportive friend can help them feel safe. Showing who you really are can be beautiful. Imagine a rainbow after a dark day: it can suggest hope and a fresh start. Colours may tell us about emotions, but we need context to understand them.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="extract-box">
+          <span class="section-label">Mission 4A — expected evidence</span>
+          <p style="margin:6px 0 0;font-size:13.5px;">Word clues: colours, darkness, light-related imagery and rainbow. Emotional journey: sadness or worry → encouragement → hope and acceptance (other interpretations with evidence are welcome). <em>True colours</em> = real character; positive in the song, often negative when dishonesty is revealed. Rainbow suggests beauty and variety; meanings are contextual. Kazakh: <em>шын бейнесін көрсету</em>; Russian: <em>показать своё истинное лицо</em> (often negative). The equivalents need not share the same image.</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">Mission 4B — sample designs</span>
+          <p style="margin:6px 0 0;font-size:13.5px;"><strong>UK invitation:</strong> white/cream as familiar wedding colours, plus colours requested by the couple. <strong>China gift box:</strong> red for good fortune, with gold as an optional decorative choice. <strong>Nauryz poster:</strong> green for spring renewal, blue for sky and white for a fresh design. Sample slogan: <em>“Show your true colours — celebrate together!”</em> Check meaning and tone with the audience. No colour is universally mandatory.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>ASSESSMENT / CULTURE PASSPORT</h3>
+        <p>Assess contextual interpretation, evidence, idiom use, comparison and design rationale. <strong>Passport:</strong> emotional map or poster with colour key. Use the p. 16 reflection to assess independent cultural understanding.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">27</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 28: TEACHER NOTES / MODULE 05 ==================== -->
+    <section id="page-28" class="page-sheet teacher-sheet" style="--accent: var(--teacher); --accent-soft: var(--teacher-soft);" data-section="teacher">
+      <div class="page-running-header">
+        <span>TEACHER NOTES / MODULE 05</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Spoken interaction: teacher guide</h1>
+      <p class="doc-subtitle">Instructions • expected answers • formative assessment</p>
+
+      <div class="info-card">
+        <h3>METHODS & RATIONALE</h3>
+        <p>Pragmatic, contextual and comparative analysis; CLT, role-play, case-based learning and ethnographic observation. Learners analyse speech acts, intention and contextual clues.</p>
+      </div>
+
+      <div class="mini-card" style="margin-bottom:14px;">
+        <h4>Preparation and facilitation</h4>
+        <p>Read the authentic small-talk extract and adaptation (p. 18). Assign pairs or a pair plus observer. Avoid imitation of national accents. Ask students to compare preferences from real situations rather than applying fixed national stereotypes. Model neutral clarification: <em>“Do you mean…?”</em> or <em>“What would you prefer?”</em></p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="extract-box">
+          <span class="section-label">Mission 5A — sample dialogue</span>
+          <p style="margin:6px 0 0;font-size:13.5px;">
+            <strong>A:</strong> Good morning, Professor Sato. Nice to meet you!<br>
+            <strong>B:</strong> Nice to meet you too. Please call me Professor Sato.<br>
+            <strong>A:</strong> Is this your first time at our festival?<br>
+            <strong>B:</strong> Yes, it is.<br>
+            <strong>A:</strong> How do you like it here?<br>
+            <strong>B:</strong> It’s very welcoming.<br>
+            <strong>A:</strong> It was lovely talking to you. Enjoy the rest of your day!<br>
+            <em>Possible alternatives:</em> weather, classes, hobbies or the event. Students may ask “Would you prefer me to call you…?” and check physical comfort respectfully. Direct questions about salary, age or relationships can be intrusive in a first meeting; context and relationship matter.
+          </p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">Mission 5B — answer key</span>
+          <p style="margin:6px 0 0;font-size:13.5px;">A’s intended speech act is a greeting; B interprets the words as an invitation to discuss problems.<br>
+          <strong>Brief version:</strong> “Hi! How are you?” / “I’m good, thanks. And you?”<br>
+          <strong>Close-friend version:</strong> “How are you, really?” / “I’ve had a difficult week.” / “Would you like to talk?”<br>
+          A repair could be <em>“Sorry, I thought you were asking how I was doing.”</em> A detailed reply is not wrong in all contexts.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>ASSESSMENT / CULTURE PASSPORT</h3>
+        <p>Look for a literal/intended distinction, appropriate greeting and closing, respectful tone, a repair strategy, context evidence and comparison. <strong>Passport:</strong> one useful small-talk or repair phrase. Invite students to report their personal preferences rather than national rules.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">28</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 29: TEACHER NOTES / MODULE 06 ==================== -->
+    <section id="page-29" class="page-sheet teacher-sheet" style="--accent: var(--teacher); --accent-soft: var(--teacher-soft);" data-section="teacher">
+      <div class="page-running-header">
+        <span>TEACHER NOTES / MODULE 06</span>
+        <span class="series-tag">BEYOND THE WORDS / CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">Written genres: teacher guide</h1>
+      <p class="doc-subtitle">Instructions • expected answers • formative assessment</p>
+
+      <div class="info-card">
+        <h3>METHODS & RATIONALE</h3>
+        <p><strong>Methods:</strong> discourse analysis, contextual and comparative analysis. <strong>Approaches:</strong> authentic text-based learning, genre shift, peer review, case-based learning.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <h4>Preparation and facilitation</h4>
+          <p>Use pp. 21–23. Model the difference between a hedge and a scope limit. Do not interpret the EEF average as a universal causal claim. The survey on p. 23 is invented for practice.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Assessment and reflection</h4>
+          <p>Look for audience/register, two hedges, scope, evidence, authorial identity and respectful response to peer feedback.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="extract-box">
+          <span class="section-label">Mission A / expected evidence</span>
+          <p style="margin:6px 0 0;font-size:13.5px;"><strong>6A:</strong><br>
+          <strong>Chat:</strong> “Homework seems to help on average, especially in the research on secondary school. What do you think?”<br>
+          <strong>Newsletter:</strong> “Research suggests that homework has a positive effect on average. Studies have focused more on secondary than primary schools.”<br>
+          <strong>Report:</strong> “The EEF summary reports a positive average impact of homework in secondary education. The evidence base is larger for secondary than for primary schools. This does not establish a benefit for every learner.”</p>
+        </div>
+        <div class="extract-box adaptation">
+          <span class="section-label">Mission B / sample response</span>
+          <p style="margin:6px 0 0;font-size:13.5px;"><strong>6B:</strong> Problems: <em>always/every</em> (overgeneralisation); <em>smarter/proves</em> (unsupported outcome and certainty); <em>wrong</em> (dismissive tone).<br>
+          <strong>Sample:</strong> “We surveyed 20 Grade 9 students. Twelve reported feeling more prepared after homework. These responses suggest that homework may help some students feel ready for class. However, the survey did not measure test results, so we cannot conclude that homework improves achievement for everyone.”</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>CULTURE PASSPORT</h3>
+        <p><strong>Passport:</strong> mini research report. Ask learners to explain how careful wording supports reader trust.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">29</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 30: SOURCES / REFERENCES ==================== -->
+    <section id="page-30" class="page-sheet" style="--accent: var(--navy); --accent-soft: #f1f5f9;" data-section="end">
+      <div class="page-running-header">
+        <span>SOURCES / REFERENCES</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">References</h1>
+      <p class="doc-subtitle">Authentic extracts • cultural background • digital listening</p>
+
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;list-style:none;">
+            <li><strong>[1]</strong> International Fair Play Committee — What is Fair Play?</li>
+            <li><strong>[2]</strong> ENU Kazakh folklore corpus — proverb</li>
+            <li><strong>[3]</strong> Scripps National Spelling Bee — Rules</li>
+            <li><strong>[4]</strong> Scripps — Origin of the Term Spelling Bee</li>
+            <li><strong>[5]</strong> Folger Shakespeare Library — As You Like It, 2.7</li>
+            <li><strong>[6]</strong> United Nations — International Mother Language Day</li>
+            <li><strong>[8]</strong> Cambridge Dictionary — Walter Mitty</li>
+            <li><strong>[9]</strong> Cambridge Dictionary — Jekyll and Hyde</li>
+            <li><strong>[10]</strong> Church of England — Epiphany</li>
+            <li><strong>[11]</strong> Kazakhstan Ministry of Foreign Affairs — State Symbols</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;list-style:none;">
+            <li><strong>[15]</strong> Royal Holloway — Cultural Norms</li>
+            <li><strong>[16]</strong> Education Endowment Foundation — Homework</li>
+            <li><strong>[17]</strong> Cambridge Dictionary — Pandora’s box</li>
+            <li><strong>[18]</strong> Cambridge Dictionary — Achilles heel</li>
+            <li><strong>[19]</strong> Cambridge Dictionary — All roads lead to Rome</li>
+            <li><strong>[20]</strong> Cambridge Dictionary — Trojan horse</li>
+            <li><strong>[21]</strong> Cyndi Lauper — True Colors (official video)</li>
+            <li><strong>[22]</strong> Cambridge Dictionary — See someone’s true colours</li>
+            <li><strong>[23]</strong> Victoria and Albert Museum — Wedding colour</li>
+            <li><strong>[24]</strong> Horniman Museum — Celebrating Lunar New Year</li>
+            <li><strong>[25]</strong> UNESCO — International Day of Nowruz</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:var(--ink-muted);margin:14px 0;">Source numbers follow the original booklet; unused numbers were removed. Images on pp. 11–12 and postcard texts are supplied by the project team. The song recording is linked; all new task scenarios and summaries are classroom materials.</p>
+
+      <div class="info-card">
+        <h3>Course materials</h3>
+        <p>Midterm Assessment II project guidelines and Lectures 1, 2, 3, 5, 6, 8, 9, 10.1, 11, 12 and 13 (provided course files). Methodological basis: Maslova, Vorobyev and Pierini as presented in the lectures.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">30</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 31: FINAL PAGE / ASSESSMENT & DEFENCE ==================== -->
+    <section id="page-31" class="page-sheet" style="--accent: var(--navy); --accent-soft: #f1f5f9;" data-section="end">
+      <div class="page-running-header">
+        <span>FINAL PAGE / ASSESSMENT & DEFENCE</span>
+        <span class="series-tag">BEYOND THE WORDS · CULTURE LAB</span>
+      </div>
+
+      <h1 class="doc-title">The Culture Passport</h1>
+      <p class="doc-subtitle">Evaluation for learners & a 10-minute defence plan</p>
+
+      <span class="section-label">Learner assessment / 10 points per mission</span>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Criterion</th>
+              <th style="width: 30%;">2 points</th>
+              <th style="width: 26%;">1 point</th>
+              <th style="width: 26%;">0 points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Meaning</strong></td>
+              <td>Accurate literal and cultural meaning</td>
+              <td>Partly accurate</td>
+              <td>Missing / incorrect</td>
+            </tr>
+            <tr>
+              <td><strong>Evidence</strong></td>
+              <td>Relevant context or source</td>
+              <td>Weak evidence</td>
+              <td>No evidence</td>
+            </tr>
+            <tr>
+              <td><strong>Comparison</strong></td>
+              <td>Specific, respectful contrast</td>
+              <td>General but respectful</td>
+              <td>Stereotype / absent</td>
+            </tr>
+            <tr>
+              <td><strong>Language use</strong></td>
+              <td>Clear, appropriate B1 communication</td>
+              <td>Meaning mostly clear</td>
+              <td>Hard to understand</td>
+            </tr>
+            <tr>
+              <td><strong>Reflection</strong></td>
+              <td>Explains a choice or revision</td>
+              <td>Basic reflection</td>
+              <td>Missing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Rubric Mission Calculator -->
+      <div class="rubric-calc-bar no-print">
+        <div class="rubric-inputs">
+          <label>Meaning:
+            <select class="rubric-sel" onchange="calcRubric()">
+              <option value="2">2</option><option value="1">1</option><option value="0">0</option>
+            </select>
+          </label>
+          <label>Evidence:
+            <select class="rubric-sel" onchange="calcRubric()">
+              <option value="2">2</option><option value="1">1</option><option value="0">0</option>
+            </select>
+          </label>
+          <label>Comparison:
+            <select class="rubric-sel" onchange="calcRubric()">
+              <option value="2">2</option><option value="1">1</option><option value="0">0</option>
+            </select>
+          </label>
+          <label>Language:
+            <select class="rubric-sel" onchange="calcRubric()">
+              <option value="2">2</option><option value="1">1</option><option value="0">0</option>
+            </select>
+          </label>
+          <label>Reflection:
+            <select class="rubric-sel" onchange="calcRubric()">
+              <option value="2">2</option><option value="1">1</option><option value="0">0</option>
+            </select>
+          </label>
+        </div>
+        <div style="font-weight:800;font-size:14px;">
+          Mission Score: <span id="missionScoreOut" style="color:#fcd34d;">10</span> / 10 pts  |  × 12 missions = <span id="totalScoreOut" style="color:#fcd34d;">120</span> / 120
+        </div>
+      </div>
+
+      <p style="font-size:13.5px;margin:8px 0 16px;">Each of the six modules contributes two mission scores (maximum <strong>120 points</strong>). Use the exit checks for formative feedback. Select one passport item per module as evidence of growth; learners explain their strongest and weakest item.</p>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <span class="section-label">Project defence / exactly three presenters</span>
+        <div class="defence-timer-box no-print" style="margin:0;padding:6px 12px;">
+          <span style="font-size:12px;font-weight:800;">10-Min Defence Timer:</span>
+          <span class="timer-display" id="defenceTimer">10:00</span>
+          <button type="button" class="nav-pill" style="background:var(--navy);color:#fff;" onclick="toggleTimer()" id="timerBtn">Start</button>
+          <button type="button" class="nav-pill" style="background:#fff;color:var(--navy);" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">Time</th>
+              <th style="width: 20%;">Presenter</th>
+              <th style="width: 64%;">Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0:00–3:00</strong></td>
+              <td><strong>Student 1</strong></td>
+              <td>Aim, target learners, methodology; Modules 1–2; demonstrate 1A briefly.</td>
+            </tr>
+            <tr>
+              <td><strong>3:00–6:00</strong></td>
+              <td><strong>Student 2</strong></td>
+              <td>Modules 3–4; decode a cultural name and colour; demonstrate one 4A clue.</td>
+            </tr>
+            <tr>
+              <td><strong>6:00–9:00</strong></td>
+              <td><strong>Student 3</strong></td>
+              <td>Modules 5–6; demonstrate pragmatic repair and a hedged claim.</td>
+            </tr>
+            <tr>
+              <td><strong>9:00–10:00</strong></td>
+              <td><strong>All three</strong></td>
+              <td>Summarise outcomes; answer questions, share reasoning.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size:13.5px;margin:10px 0 14px;">Each presenter reviews all six modules and can justify authentic-text adaptation, analysis methods and activity choices. Rotate authorship, peer review and rehearsal roles; fill in all three names on the cover. Do not read directly from notes during defence.</p>
+
+      <div class="info-card">
+        <h3>DEFENCE CHECKLIST</h3>
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox" data-save="chk_1" /> 6 modules</label>
+          <label class="check-item"><input type="checkbox" data-save="chk_2" /> 12 missions</label>
+          <label class="check-item"><input type="checkbox" data-save="chk_3" /> Authentic + adapted texts in each module</label>
+          <label class="check-item"><input type="checkbox" data-save="chk_4" /> Cross-cultural comparison</label>
+          <label class="check-item"><input type="checkbox" data-save="chk_5" /> Receptive-skill stages</label>
+          <label class="check-item"><input type="checkbox" data-save="chk_6" /> Teacher keys</label>
+          <label class="check-item"><input type="checkbox" data-save="chk_7" /> References</label>
+          <label class="check-item"><input type="checkbox" data-save="chk_8" /> Reflection</label>
+        </div>
+        <p style="margin-top:10px;font-weight:700;">Demonstrate how language carries cultural meaning, not simply cultural facts.</p>
+      </div>
+
+      <div class="page-running-footer">
+        <span>GRADE 9 • B1 / SCHOOL EXCHANGE PROJECT</span>
+        <span class="page-num-badge">31</span>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Teacher's Answer Key Modal -->
-  <div class="modal-backdrop" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal" id="teacher-modal-box">
-      <div class="modal-header">
-        <h3 id="modal-title">🔑 Teacher’s Answer Key</h3>
-        <button type="button" class="close-modal" id="close-teacher-btn" aria-label="Close">×</button>
-      </div>
-
-      <!-- Password Gate -->
-      <div id="teacher-lock-view">
-        <p class="teacher-lock-desc">
-          Restricted area. Enter the secret mission password to view the answer key:
-        </p>
-        <div class="teacher-lock-controls">
-          <input
-            type="password"
-            id="teacher-pass-input"
-            class="teacher-pass-input"
-            maxlength="12"
-            placeholder="PASSWORD"
-            autocomplete="off"
-          />
-          <button type="button" class="btn-amber" id="unlock-teacher-btn">UNLOCK</button>
-        </div>
-        <div class="feedback-box error" id="teacher-pass-error"></div>
-      </div>
-
-      <!-- Unlocked Key Content -->
-      <div id="teacher-key-view" class="hidden">
-        <div class="key-block" id="answer-key-text">SECRET LETTERS:
-1. B
-2. L
-3. A
-4. C
-5. K
-
-SECRET PASSWORD: BLACK
-
-Teacher’s Answer Key:
-1 — B (BLACK: B)
-2 — C (BLACK: L)
-3 — B (BLACK: A)
-4 — A (BLACK: C)
-5 — B (BLACK: K)</div>
-        <div class="modal-actions">
-          <button type="button" class="btn-primary" id="copy-key-btn">COPY KEY</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const cluesData = [
-      {
-        id: 1,
-        before: "Daniel",
-        after: "near the computer lab yesterday.",
-        options: { A: "walk", B: "walked", C: "walking" },
-        correct: "B",
-        letter: "B",
-        hint: 'Time marker "yesterday" indicates a completed past action — use Past Simple.'
-      },
-      {
-        id: 2,
-        before: "Mia",
-        after: "at home at 2 PM.",
-        options: { A: "were", B: "is", C: "was" },
-        correct: "C",
-        letter: "L",
-        hint: 'Singular subject "Mia" in the past ("at 2 PM") requires "was".'
-      },
-      {
-        id: 3,
-        before: "Alex didn’t",
-        after: "the exam file.",
-        options: { A: "accessed", B: "access", C: "accessing" },
-        correct: "B",
-        letter: "A",
-        hint: 'After the negative auxiliary "didn’t", always use the base form of the verb.'
-      },
-      {
-        id: 4,
-        before: "Sophia",
-        after: "the exam materials before the incident.",
-        options: { A: "prepared", B: "prepare", C: "preparing" },
-        correct: "A",
-        letter: "C",
-        hint: 'Use the Past Simple form ("prepared") for a completed action in the past.'
-      },
-      {
-        id: 5,
-        before: "The answers",
-        after: "disappeared at 2:10 PM.",
-        options: { A: "has", B: "have", C: "having" },
-        correct: "B",
-        letter: "K",
-        hint: 'Plural noun "The answers" takes "have" in the Present Perfect tense.'
-      }
-    ];
-
-    const solvedState = new Array(cluesData.length).fill(false);
-
-    const cluesContainer = document.getElementById("clues-container");
-    const slots = document.querySelectorAll(".slot");
-    const progressLabel = document.getElementById("progress-label");
-    const progressFill = document.getElementById("progress-fill");
-    const terminalBox = document.getElementById("terminal-box");
-    const terminalStatus = document.getElementById("terminal-status");
-    const passwordInput = document.getElementById("password-input");
-    const autofillBtn = document.getElementById("autofill-btn");
-    const decryptBtn = document.getElementById("decrypt-btn");
-    const terminalError = document.getElementById("terminal-error");
-    const missionComplete = document.getElementById("mission-complete");
-    const resetBtn = document.getElementById("reset-btn");
-
-    // Modal elements
-    const teacherModal = document.getElementById("teacher-modal");
-    const teacherModalBox = document.getElementById("teacher-modal-box");
-    const openTeacherBtn = document.getElementById("open-teacher-btn");
-    const closeTeacherBtn = document.getElementById("close-teacher-btn");
-    const teacherLockView = document.getElementById("teacher-lock-view");
-    const teacherKeyView = document.getElementById("teacher-key-view");
-    const teacherPassInput = document.getElementById("teacher-pass-input");
-    const unlockTeacherBtn = document.getElementById("unlock-teacher-btn");
-    const teacherPassError = document.getElementById("teacher-pass-error");
-    const copyKeyBtn = document.getElementById("copy-key-btn");
-    const answerKeyText = document.getElementById("answer-key-text");
-
-    function renderClues() {
-      cluesContainer.innerHTML = "";
-      cluesData.forEach((clue, idx) => {
-        const card = document.createElement("article");
-        card.className = "clue-card";
-        card.id = `clue-${idx}`;
-
-        const optionsHtml = Object.entries(clue.options)
-          .map(
-            ([key, text]) => `
-            <button type="button" class="option-btn" data-clue="${idx}" data-opt="${key}">
-              <span class="opt-key">${key}</span>
-              <span>${text}</span>
-            </button>
-          `
-          )
-          .join("");
-
-        card.innerHTML = `
-          <div class="clue-top">
-            <span class="clue-tag">CLUE #0${clue.id}</span>
-            <span class="clue-status" id="status-${idx}">UNSOLVED</span>
-          </div>
-          <div class="clue-question">
-            ${clue.id}. ${clue.before} <span class="blank-space" id="blank-${idx}">_______</span> ${clue.after}
-          </div>
-          <div class="options-grid">
-            ${optionsHtml}
-          </div>
-          <div class="feedback-box" id="feedback-${idx}"></div>
-        `;
-
-        cluesContainer.appendChild(card);
+    // 1. Section Filter Navigation
+    function filterSection(sec) {
+      const pages = document.querySelectorAll('.page-sheet');
+      const pills = document.querySelectorAll('.nav-pill[data-filter]');
+      pills.forEach(p => {
+        p.classList.toggle('active', p.dataset.filter === sec);
       });
-
-      document.querySelectorAll(".option-btn").forEach((btn) => {
-        btn.addEventListener("click", handleOptionClick);
-      });
-    }
-
-    function handleOptionClick(e) {
-      const btn = e.currentTarget;
-      const clueIdx = Number(btn.dataset.clue);
-      const chosenOpt = btn.dataset.opt;
-      const clue = cluesData[clueIdx];
-
-      if (solvedState[clueIdx]) return;
-
-      const card = document.getElementById(`clue-${clueIdx}`);
-      const feedback = document.getElementById(`feedback-${clueIdx}`);
-
-      if (chosenOpt === clue.correct) {
-        solvedState[clueIdx] = true;
-        card.classList.remove("shake");
-        card.classList.add("solved");
-
-        btn.classList.add("correct");
-        card.querySelectorAll(".option-btn").forEach((b) => (b.disabled = true));
-
-        document.getElementById(`blank-${clueIdx}`).textContent = clue.options[chosenOpt];
-        document.getElementById(`status-${clueIdx}`).textContent = `LETTER UNLOCKED: ${clue.letter}`;
-
-        feedback.className = "feedback-box success show";
-        feedback.textContent = `Correct! Secret letter #${clue.id} is "${clue.letter}".`;
-
-        unlockVaultSlot(clueIdx, clue.letter);
-        updateProgress();
-      } else {
-        btn.classList.add("wrong");
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-
-        feedback.className = "feedback-box error show";
-        feedback.textContent = `Access denied. Hint: ${clue.hint}`;
-      }
-    }
-
-    function unlockVaultSlot(idx, letter) {
-      const slot = slots[idx];
-      slot.classList.add("unlocked");
-      slot.querySelector(".slot-char").textContent = letter;
-    }
-
-    function updateProgress() {
-      const count = solvedState.filter(Boolean).length;
-      progressLabel.textContent = `${count} / 5 LETTERS COLLECTED`;
-      progressFill.style.width = `${(count / 5) * 100}%`;
-
-      if (count === 5) {
-        terminalBox.classList.add("ready");
-        terminalStatus.textContent =
-          "[UNLOCKED] All 5 secret letters collected! Enter the 5-letter password below to complete the mission.";
-        passwordInput.disabled = false;
-        autofillBtn.disabled = false;
-        decryptBtn.disabled = false;
-        passwordInput.focus();
-      }
-    }
-
-    autofillBtn.addEventListener("click", () => {
-      passwordInput.value = "BLACK";
-      terminalError.classList.remove("show");
-      passwordInput.focus();
-    });
-
-    function verifyPassword() {
-      const val = passwordInput.value.trim().toUpperCase();
-      if (val === "BLACK") {
-        terminalError.classList.remove("show");
-        missionComplete.classList.add("show");
-        passwordInput.disabled = true;
-        autofillBtn.disabled = true;
-        decryptBtn.disabled = true;
-        launchConfetti();
-      } else {
-        terminalError.textContent =
-          "Incorrect password. Combine the 5 letters collected in the Secret Password Vault above.";
-        terminalError.classList.add("show");
-      }
-    }
-
-    decryptBtn.addEventListener("click", verifyPassword);
-    passwordInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifyPassword();
-    });
-
-    resetBtn.addEventListener("click", () => {
-      solvedState.fill(false);
-      slots.forEach((slot) => {
-        slot.classList.remove("unlocked");
-        slot.querySelector(".slot-char").textContent = "?";
-      });
-      progressLabel.textContent = "0 / 5 LETTERS COLLECTED";
-      progressFill.style.width = "0%";
-      terminalBox.classList.remove("ready");
-      terminalStatus.textContent = "[LOCKED] Solve all 5 clues above to unlock the password terminal.";
-      passwordInput.value = "";
-      passwordInput.disabled = true;
-      autofillBtn.disabled = true;
-      decryptBtn.disabled = true;
-      terminalError.classList.remove("show");
-      missionComplete.classList.remove("show");
-      renderClues();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Teacher Modal Logic (Password Protected)
-    function resetTeacherModal() {
-      teacherPassInput.value = "";
-      teacherPassError.classList.remove("show");
-      teacherLockView.classList.remove("hidden");
-      teacherKeyView.classList.add("hidden");
-      teacherModalBox.classList.remove("shake");
-    }
-
-    function openTeacherModal() {
-      resetTeacherModal();
-      teacherModal.classList.add("open");
-      setTimeout(() => teacherPassInput.focus(), 50);
-    }
-
-    function closeTeacherModal() {
-      teacherModal.classList.remove("open");
-      resetTeacherModal();
-    }
-
-    function unlockTeacherKey() {
-      const entered = teacherPassInput.value.trim().toUpperCase();
-      if (entered === "BLACK") {
-        teacherPassError.classList.remove("show");
-        teacherLockView.classList.add("hidden");
-        teacherKeyView.classList.remove("hidden");
-      } else {
-        teacherModalBox.classList.remove("shake");
-        void teacherModalBox.offsetWidth;
-        teacherModalBox.classList.add("shake");
-        teacherPassError.textContent = "Access denied. Invalid password.";
-        teacherPassError.classList.add("show");
-        teacherPassInput.select();
-      }
-    }
-
-    openTeacherBtn.addEventListener("click", openTeacherModal);
-    closeTeacherBtn.addEventListener("click", closeTeacherModal);
-    unlockTeacherBtn.addEventListener("click", unlockTeacherKey);
-    teacherPassInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlockTeacherKey();
-    });
-    teacherModal.addEventListener("click", (e) => {
-      if (e.target === teacherModal) closeTeacherModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && teacherModal.classList.contains("open")) {
-        closeTeacherModal();
-      }
-    });
-
-    copyKeyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(answerKeyText.textContent);
-        copyKeyBtn.textContent = "COPIED!";
-        setTimeout(() => (copyKeyBtn.textContent = "COPY KEY"), 1800);
-      } catch {
-        copyKeyBtn.textContent = "COPY FAILED";
-      }
-    });
-
-    // Lightweight Confetti Celebration
-    function launchConfetti() {
-      const canvas = document.getElementById("confetti-canvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ["#38bdf8", "#10b981", "#f59e0b", "#818cf8", "#f43f5e"];
-      const particles = Array.from({ length: 110 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        w: Math.random() * 8 + 4,
-        h: Math.random() * 5 + 3,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: Math.random() * 3.5 + 2,
-        speedX: (Math.random() - 0.5) * 2.5,
-        rot: Math.random() * 360
-      }));
-
-      let frame = 0;
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach((p) => {
-          p.y += p.speedY;
-          p.x += p.speedX;
-          p.rot += 4;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        frame++;
-        if (frame < 180) {
-          requestAnimationFrame(animate);
+      pages.forEach(page => {
+        if (sec === 'all' || page.dataset.section === sec) {
+          page.classList.remove('hidden-by-filter');
         } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          page.classList.add('hidden-by-filter');
         }
+      });
+      if (sec !== 'all') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      animate();
     }
 
-    renderClues();
+    // 2. LocalStorage Persistence for all inputs, textareas, checkboxes
+    const STORAGE_PREFIX = 'btw_culture_lab_v1_';
+
+    function initStorage() {
+      document.querySelectorAll('[data-save]').forEach(el => {
+        const key = STORAGE_PREFIX + el.dataset.save;
+        const saved = localStorage.getItem(key);
+        if (saved !== null) {
+          if (el.type === 'checkbox') {
+            el.checked = saved === 'true';
+          } else {
+            el.value = saved;
+          }
+        }
+        el.addEventListener('input', () => {
+          if (el.type === 'checkbox') {
+            localStorage.setItem(key, el.checked);
+          } else {
+            localStorage.setItem(key, el.value);
+          }
+        });
+        el.addEventListener('change', () => {
+          if (el.type === 'checkbox') {
+            localStorage.setItem(key, el.checked);
+          }
+        });
+      });
+    }
+
+    function clearAllProgress() {
+      if (!confirm('Clear all typed answers and checkboxes?')) return;
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith(STORAGE_PREFIX)) localStorage.removeItem(k);
+      });
+      location.reload();
+    }
+
+    // 3. Live Word Counter for Target Word Count Tasks
+    function updateWordCount(textarea) {
+      const counterId = textarea.dataset.counter;
+      const counterEl = document.getElementById(counterId);
+      if (!counterEl) return;
+      const words = textarea.value.trim().split(/\s+/).filter(Boolean).length;
+      const min = parseInt(textarea.dataset.min, 10);
+      const max = parseInt(textarea.dataset.max, 10);
+      counterEl.textContent = `${words} words (target: ${min}–${max})`;
+      if (words >= min && words <= max) {
+        counterEl.classList.add('in-range');
+      } else {
+        counterEl.classList.remove('in-range');
+      }
+    }
+
+    function initWordCounters() {
+      document.querySelectorAll('textarea.count-words').forEach(ta => {
+        updateWordCount(ta);
+        ta.addEventListener('input', () => updateWordCount(ta));
+      });
+    }
+
+    // 4. Interactive Emotion Journey Map (Page 16)
+    function updateEmotionChart() {
+      const yCoords = [30, 65, 100, 135];
+      const y1 = yCoords[parseInt(document.getElementById('em_beg').value, 10)];
+      const y2 = yCoords[parseInt(document.getElementById('em_mid').value, 10)];
+      const y3 = yCoords[parseInt(document.getElementById('em_end').value, 10)];
+
+      document.getElementById('em_line').setAttribute('points', `150,${y1} 375,${y2} 600,${y3}`);
+      document.getElementById('em_p1').setAttribute('cy', y1);
+      document.getElementById('em_p2').setAttribute('cy', y2);
+      document.getElementById('em_p3').setAttribute('cy', y3);
+    }
+
+    // 5. Interactive Design Canvas (Page 17)
+    let brushColor = '#0f172a';
+    let isDrawing = false;
+
+    function setBrush(color, btn) {
+      brushColor = color;
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function clearDesignCanvas() {
+      const canvas = document.getElementById('designCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function initCanvas() {
+      const canvas = document.getElementById('designCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      canvas.addEventListener('mousedown', e => {
+        isDrawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      });
+
+      canvas.addEventListener('mousemove', e => {
+        if (!isDrawing) return;
+        const pos = getPos(e);
+        ctx.strokeStyle = brushColor;
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      });
+
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+    }
+
+    // 6. Rubric Score Calculator (Page 31)
+    function calcRubric() {
+      let sum = 0;
+      document.querySelectorAll('.rubric-sel').forEach(sel => {
+        sum += parseInt(sel.value, 10);
+      });
+      document.getElementById('missionScoreOut').textContent = sum;
+      document.getElementById('totalScoreOut').textContent = sum * 12;
+    }
+
+    // 7. 10-Minute Defence Countdown Timer (Page 31)
+    let timerSeconds = 600;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('defenceTimer').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+      } else {
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Done';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 600;
+      renderTimer();
+      document.getElementById('timerBtn').textContent = 'Start';
+    }
+
+    // Initialize everything on load
+    document.addEventListener('DOMContentLoaded', () => {
+      initStorage();
+      initWordCounters();
+      initCanvas();
+    });
   </script>
 </body>
 </html>
